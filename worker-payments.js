@@ -21,7 +21,7 @@
 //   SUPABASE_ANON_KEY     (Text)    the public anon key (same one as in config.js)
 //   SITE_URL              (Text)    your app address with no slash at the end, e.g. https://yanju.example.workers.dev
 
-const VERSION = "2026-11-24-points";   // shown on /api/pay/status so you can tell which copy of this file is running
+const VERSION = "2026-11-29-paydebug";   // shown on /api/pay/status so you can tell which copy of this file is running
 
 // ---- Prices (naira). Change them here. The app reads them from /api/pay/prices. ----
 const PRICES = {
@@ -157,7 +157,7 @@ async function fulfil(env, reference) {
   const md = tx.metadata || {};
   const kind = md.kind === "pack" ? "pack" : "plan", plan = String(md.plan || ""), months = Number(md.months) || 0;
   const naira = expectedNaira(kind, plan, months);
-  if (!naira || tx.currency !== "NGN" || tx.amount !== naira * 100 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", reference); return { state: "rejected" }; }
+  if (!naira || tx.currency !== "NGN" || tx.amount !== naira * 100 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", JSON.stringify({ reference, kind, plan, months, expected_kobo: naira * 100, got_kobo: tx.amount, currency: tx.currency, has_user: UUID.test(md.user_id || ""), md_keys: Object.keys(md) })); return { state: "rejected" }; }
 
   // Remember this payment. If it is already there, someone else (webhook or return page) is handling it or already did.
   const ins = await rest(env, "payments", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ reference, user_id: md.user_id, kind, plan: plan || null, months: months || null, amount_kobo: tx.amount, status: "new" }) });
