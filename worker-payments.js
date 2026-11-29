@@ -157,10 +157,11 @@ async function fulfil(env, reference) {
   const md = tx.metadata || {};
   const kind = md.kind === "pack" ? "pack" : "plan", plan = String(md.plan || ""), months = Number(md.months) || 0;
   const naira = expectedNaira(kind, plan, months);
-  if (!naira || tx.currency !== "NGN" || tx.amount !== naira * 100 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", JSON.stringify({ reference, kind, plan, months, expected_kobo: naira * 100, got_kobo: tx.amount, currency: tx.currency, has_user: UUID.test(md.user_id || ""), md_keys: Object.keys(md) })); return { state: "rejected", why: !naira ? "plan/amount not recognised (kind=" + kind + ", plan=" + plan + ", months=" + months + ")" : tx.currency !== "NGN" ? "currency was " + tx.currency : tx.amount !== naira * 100 ? "amount was " + tx.amount + " kobo, expected " + naira * 100 : "payment has no user id" }; }
+  const asked = Number(tx.requested_amount) > 0 ? Number(tx.requested_amount) : tx.amount;   // the price we asked for; Paystack can add its own fee on top
+  if (!naira || tx.currency !== "NGN" || asked !== naira * 100 || tx.amount < naira * 100 || tx.amount > naira * 100 * 1.1 + 5000 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", JSON.stringify({ reference, kind, plan, months, expected_kobo: naira * 100, got_kobo: tx.amount, currency: tx.currency, has_user: UUID.test(md.user_id || ""), md_keys: Object.keys(md) })); return { state: "rejected", why: !naira ? "plan/amount not recognised (kind=" + kind + ", plan=" + plan + ", months=" + months + ")" : tx.currency !== "NGN" ? "currency was " + tx.currency : asked !== naira * 100 || tx.amount < naira * 100 || tx.amount > naira * 100 * 1.1 + 5000 ? "amount was " + tx.amount + " kobo (asked " + asked + "), expected " + naira * 100 : "payment has no user id" }; }
 
   // Remember this payment. If it is already there, someone else (webhook or return page) is handling it or already did.
-  const ins = await rest(env, "payments", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ reference, user_id: md.user_id, kind, plan: plan || null, months: months || null, amount_kobo: tx.amount, status: "new" }) });
+  const ins = await rest(env, "payments", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ reference, user_id: md.user_id, kind, plan: plan || null, months: months || null, amount_kobo: naira * 100, status: "new" }) });
   if (!ins.ok && ins.status !== 409) throw fail("db_error", 502);
 
   // Claim it. Only one caller gets the claim (a stuck claim older than 2 minutes can be taken again).
