@@ -157,7 +157,7 @@ async function fulfil(env, reference) {
   const md = tx.metadata || {};
   const kind = md.kind === "pack" ? "pack" : "plan", plan = String(md.plan || ""), months = Number(md.months) || 0;
   const naira = expectedNaira(kind, plan, months);
-  if (!naira || tx.currency !== "NGN" || tx.amount !== naira * 100 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", JSON.stringify({ reference, kind, plan, months, expected_kobo: naira * 100, got_kobo: tx.amount, currency: tx.currency, has_user: UUID.test(md.user_id || ""), md_keys: Object.keys(md) })); return { state: "rejected" }; }
+  if (!naira || tx.currency !== "NGN" || tx.amount !== naira * 100 || !UUID.test(md.user_id || "")) { console.log("payment_mismatch", JSON.stringify({ reference, kind, plan, months, expected_kobo: naira * 100, got_kobo: tx.amount, currency: tx.currency, has_user: UUID.test(md.user_id || ""), md_keys: Object.keys(md) })); return { state: "rejected", why: !naira ? "plan/amount not recognised (kind=" + kind + ", plan=" + plan + ", months=" + months + ")" : tx.currency !== "NGN" ? "currency was " + tx.currency : tx.amount !== naira * 100 ? "amount was " + tx.amount + " kobo, expected " + naira * 100 : "payment has no user id" }; }
 
   // Remember this payment. If it is already there, someone else (webhook or return page) is handling it or already did.
   const ins = await rest(env, "payments", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ reference, user_id: md.user_id, kind, plan: plan || null, months: months || null, amount_kobo: tx.amount, status: "new" }) });
@@ -207,7 +207,7 @@ async function verify(req, env) {
   const r = await fulfil(env, ref);
   if (r.userId && r.userId !== user.id) throw fail("not_yours", 403, "That payment belongs to another account.");
   const fresh = await adminGetUser(env, user.id), p = planNow(fresh.app_metadata, Date.now());
-  return { state: r.state, kind: r.kind, months: r.months, amount: r.naira, plan: p.plan, plan_until: p.until, report_credits: p.credits };
+  return { state: r.state, why: r.why, kind: r.kind, months: r.months, amount: r.naira, plan: p.plan, plan_until: p.until, report_credits: p.credits };
 }
 
 // ---- The person's latest plan payment (so the app can add "Yanju Premium" to their list, even for older payments) ----
