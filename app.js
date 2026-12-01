@@ -434,7 +434,7 @@
   function renderAll() {
     const real = Store.load(), usingSample = !real.length, list = usingSample ? sample() : real;
     $("sample-badge").classList.toggle("hide", !usingSample);
-    $("demo-list").innerHTML = rowsHtml(sample(), false);
+    if ($("demo-list")) $("demo-list").innerHTML = rowsHtml(sample(), false);
     $("dash-list").innerHTML = rowsHtml(list, !usingSample);
     const due = usingSample ? [] : dueItems(real);
     $("due-box").innerHTML = (usingSample ? "" : noticeHtml()) + (due.length ? `<h2>Needs your answer</h2>` + dueHtml(due) : "");
@@ -851,7 +851,7 @@
   });
 
   // ---------- Pages ----------
-  const PAGES = ["home", "dashboard", "insights", "history", "scan", "settings", "alternatives", "report", "account", "pricing", "invite"];
+  const PAGES = ["dashboard", "insights", "history", "scan", "settings", "alternatives", "report", "account", "pricing", "invite"];
   let reportUnlocked = false;   // true after spending a credit, until the person leaves the report page
   document.addEventListener("click", async e => {
     if (!e.target || e.target.id !== "use-credit") return;
@@ -890,12 +890,12 @@
       { el: $("alternatives"), esc, logoHtml, money, fmtDate, cfg });
   }
   function route() {
-    const raw = (location.hash || "#home").slice(1), h = raw.split("/")[0], page = PAGES.includes(h) && $(h) ? h : "home";
+    const raw = (location.hash || "#dashboard").slice(1), h = raw.split("/")[0], page = PAGES.includes(h) && $(h) ? h : "dashboard";
     if (page !== "alternatives" && window.Alternatives) window.Alternatives.stop();
     if (page !== "report") reportUnlocked = false;
     PAGES.forEach(p => { const pg = $(p); if (pg) pg.classList.toggle("hide", p !== page); });
     if (page === "settings") renderSettings();
-    const b = $("navbtn"); b.textContent = page === "home" ? "Open dashboard" : "Home"; b.href = page === "home" ? "#dashboard" : "#home";
+    const b = $("navbtn"); b.textContent = "Home"; b.href = "#dashboard";
     if (page === "scan") { prewarmReader(); if (window.Sync && window.Sync.syncNow) window.Sync.syncNow(); }
     renderAll(); window.scrollTo(0, 0);
     if (page === "alternatives") { let k = ""; try { k = decodeURIComponent(raw.slice(raw.indexOf("/") + 1)); } catch (e) { k = ""; } if (raw.includes("/") && k) showAlternatives(k); else location.hash = "#dashboard"; }

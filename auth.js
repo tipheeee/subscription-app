@@ -61,7 +61,7 @@
     const box = $("account"); if (!box) return;
     if ((location.hash || "").split("/")[0] === "#account") {
       document.querySelectorAll("main").forEach(m => m.classList.toggle("hide", m !== box));
-      const b = $("navbtn"); if (b) { b.textContent = "Home"; b.href = "#home"; }
+      const b = $("navbtn"); if (b) { b.textContent = "Home"; b.href = "#dashboard"; }
     } else box.classList.add("hide");
   }
 
