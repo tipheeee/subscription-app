@@ -3,222 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yanju app – Your subscriptions and renewal dates</title>
-<meta name="description" content="Your Yanju dashboard: every subscription, the next charge date, and reminders before each renewal. No bank details needed.">
-<!-- The public pages (home, pricing, FAQ) are the ones for search engines. The signed-in app is kept out of search results. -->
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://yanju.app/app/">
-<meta name="application-name" content="Yanju">
+<title>Yanju – Subscription tracker with renewal reminders</title>
+<meta name="description" content="Track every subscription, get a heads-up before each charge, find cheaper alternatives and download business reports. Free to start. No bank details needed.">
+<link rel="canonical" href="https://subscription-app.olaoluwaoluwatoyin0.workers.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#114e4a">
-<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yanju">
-<meta property="og:title" content="Yanju – Your heads up before every charge">
-<meta property="og:description" content="Track every subscription and get a heads-up before each renewal.">
-<meta property="og:url" content="https://yanju.app/">
-<meta name="twitter:card" content="summary">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Yanju">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Yanju – Never get charged by surprise again">
+<meta property="og:description" content="A calm subscription tracker: reminders before every charge, cheaper alternatives, and business reports for freelancers.">
+<meta property="og:url" content="https://subscription-app.olaoluwaoluwatoyin0.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yanju – Subscription tracker with renewal reminders">
+<meta name="twitter:description" content="Know before you pay. Free to start, no bank details needed.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRogEAABXRUJQVlA4IHwEAABwFgCdASpIAEgAPj0ajEQiIaETOZ4AIAPEsgBClqLfUuL64QM7+SHmr/mfsA/KW8A/gHoA/RX/Zf7D2PP2A9wHoAf2T+X9Yp6AH6weqr/pv14+DX9uv2O+A79b7u8+81z/+RzOe8EWzWwLHB51Pz352fnv/o+4X+q3/A7Bfo7nDzkEoDDn38LNSymFYtcLw0+fq/RU68SVcbQVtJhzbW5c4ey2p9ACgHcX/kQ/ewMIxu12ZqtsgUa/iMItgAD+95CX//4pT/jef+N5/ilP//6rX/la/8rXy5ASuM5ybhfB9/kIWFt/FzYVsgB3bp/8Y5z+k1I60BrPREYVZ+WJ2W0kysmfLZTUsGsc5StrB/nIddVpO4lPazdWBufLytUf9LRRsEiAc8ACT5NJFSrWo2SepXGAAUNxY6k9OQ83dX7svrGTGSt6s9q53+nCZHCMfrbMKQ4gInPzw6Qn5vJwzATiDfBkeM2y97p34kXO8iyP/sT1JS6n3nsLDysx8O+t2lak1x+ZJT+DatyGT9TMDttLgoDUHv4cbcq5Hkyl/vL/eE6KOHKnhv8Ki/H6VG5LMNBeWRo57qZKvxenIpOWrde9pEiMGsSqroaiolJNv2gk4qr50UjfEzj+/r2uzMQ6TlIISS8DWkYtDXFn3Jldt/PCnmRuOOpI6nrBOcF7utijos7Dg3gRFMb65WPWpIhGCT61D9y8ZgB5L+TcKu9QrjqO5vfi59lsUZhw6Wwnaa6inYm3xSdBhGjzthnHm2Qq2rTMU/FH7QXXhy+9nlXjanMKW8yNSf+dmaVTDc4ghwLrvlSOvyzbwVFb+pRH19eddaDyUtl+/eQMkJEt9laXDBw/wrvfVHxREBz24pvlNot0xJEstjWR4yi6rMPRFN+qtAnMmL9FsZiUJrTLiEM3iTWQIn8rVlHNxGwn4ODnpXKrqqNJyldhgw+NEHZVWzEkbmV71/7HQ1NXAhTGOn7NwdCYxxeUPmLTzAfwa/dP4Ias7R0v8kWP2HJ6UErW9f35ux76f3MjXEBUMp1JIzHy7hfmlJbiC3dyCG7FV//tc9c7/fQeGsEKsZidTQdO3Ajbdv/9kBfL1qQ0EbNox8i5Amu64gEmXsjfypvV0/9CzCOH7TT4va8JvKg/raiZFH9/aR0tlJ5rFCm/ll9JL+bsrUAD8BJ7ompTmfRnsrV+RBpI9dIfJJGAnCJ4IyhoKMF6FZUEtXcJVHH641fb726X4YDcDIRZFRDwIrGHOgg2Z0VjA+0TxxtyOOzf/YMnF1JzCEypTL3CoXvMixnFM7bGTQwURxEc7UFl4WW4ShlLjxq/fFzLSr+IlyPWeygbTKWV/mkb2QxSddgTnCgMGqV7zc/xk01oc6ozviE+pc4LfYm4V+Z43H+NA7qEXC+Ht94vI+gyEWytqT3fnrKozEeZFRPzjf8ehH54xbkM0nYZr8Ws6VQ3GLCpMto9aNV8Cpt8cCbAPXnyRrGvJgyuZw/EEsJ2CH1X/68Tf5DwjO0bjlIbZgXvPgJANCSAAAAAAA==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
-<script>
-// Opening the app with no page chosen goes straight to the dashboard (the public home page now lives on the website).
-if (!location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#dashboard"); } catch (e) { location.hash = "#dashboard"; } }
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Yanju","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android, iOS (installable web app)","description":"Subscription tracker that reminds you before every renewal, suggests cheaper alternatives and creates business expense reports.","url":"https://subscription-app.olaoluwaoluwatoyin0.workers.dev/","offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}},
+{"@type":"Organization","name":"Yanju","url":"https://subscription-app.olaoluwaoluwatoyin0.workers.dev/","email":"support@yanju.app"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Yanju free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can start free and track up to 2 subscriptions. Premium and Business plans add unlimited subscriptions, full history and reports."}},
+{"@type":"Question","name":"How do I add a subscription?","acceptedAnswer":{"@type":"Answer","text":"Scan a screenshot of a payment alert, or type the subscription in by hand."}},
+{"@type":"Question","name":"Does Yanju need my bank details?","acceptedAnswer":{"@type":"Answer","text":"No. Yanju never asks for card or bank details and cannot move money."}},
+{"@type":"Question","name":"Will Yanju work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open it in your browser and add it to your home screen."}},
+{"@type":"Question","name":"Can Yanju cancel my subscriptions?","acceptedAnswer":{"@type":"Answer","text":"No. Yanju does not cancel anything for you. It reminds you before each renewal and shows cheaper options, so you can cancel with the provider yourself in time."}},
+{"@type":"Question","name":"Can I delete my data?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can download or delete your data any time from your account page."}}
+]}]}
 </script>
+<style>
+:root{--bg:#f4f6f5;--ink:#15292b;--muted:#5d7172;--card:#fff;--line:#dde5e3;--btn:#114e4a;--btn-ink:#fff;--green:#114e4a;--gold:#f2b33d;--tint:#e3ecea;--accent:#114e4a;--on-accent:#fff;--f:'Inter Tight',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--ink:#eaf2f0;--muted:#9db3b0;--card:#152624;--line:#24403c;--btn:#f2b33d;--btn-ink:#15292b;--tint:#1b3330;--accent:#5fc4b8;--on-accent:#0e1b1a}}
+:root[data-theme="dark"]{--bg:#0e1b1a;--ink:#eaf2f0;--muted:#9db3b0;--card:#152624;--line:#24403c;--btn:#f2b33d;--btn-ink:#15292b;--tint:#1b3330;--accent:#5fc4b8;--on-accent:#0e1b1a}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--f);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(1.9rem,6vw,3.8rem);font-weight:500}
+h2{font-size:clamp(1.45rem,4vw,2.4rem);font-weight:500;margin-bottom:.6rem}
+h3{font-size:1.25rem;font-weight:500;line-height:1.2}
+p{margin:0 0 1rem;color:var(--muted);max-width:60ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:500 1.4rem var(--f);text-decoration:none}
+.logo{width:36px;height:36px;border-radius:10px;display:block}
+nav{display:flex;gap:1.6rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:1rem;font-weight:500}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:500;text-decoration:none;padding:.85rem 1.5rem;border-radius:14px;border:2px solid var(--btn)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:.55rem 1.1rem;border-radius:12px}
+.pill{display:inline-block;background:var(--gold);color:#15292b;font-weight:500;font-size:.9rem;padding:.3rem .9rem;border-radius:99px;margin-bottom:1.1rem}
+.pill.soft{background:var(--tint);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero p{font-size:1.1rem;margin:1rem 0 1.4rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.note{font-size:.95rem;margin:.9rem 0 0}
+.disc{background:var(--gold);border-radius:50%;aspect-ratio:1;display:grid;place-items:end center;overflow:hidden;padding-top:12%}
+.phone{width:72%;background:var(--bg);border:10px solid #15292b;border-bottom:0;border-radius:36px 36px 0 0;padding:1rem 1rem 0;color:var(--ink);align-self:end}
+.phone small{color:var(--muted);font-size:.8rem}
+.phone h3{margin:.2rem 0 .7rem;font-size:1.15rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;margin-bottom:.5rem;font-weight:500;font-size:.92rem;line-height:1.25}
+.row span{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.row.hi{background:var(--green);color:#fff;border-color:var(--green)}.row.hi span{color:#bcd5d1}
+.row.tot{background:var(--gold);color:#15292b;border-color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split.flip>:first-child{order:2}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.4rem}
+.panel .sample{font-size:.8rem;color:var(--muted);margin:.8rem 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.card p{margin:.5rem 0 0}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--gold);display:grid;place-items:center;margin-bottom:1rem}
+.ico svg{width:24px;height:24px;stroke:#114e4a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;gap:1.4rem;margin-top:2rem;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:1rem}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:500}
+.steps strong{display:block;font-size:1.15rem}.steps p{margin:0}
+.bar{height:10px;border-radius:9px;background:var(--tint);margin:.3rem 0 1rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}.bar i.g{background:var(--gold)}
+.lbl{display:flex;justify-content:space-between;font-weight:500;font-size:.95rem}
+.tabs{display:flex;border:2px solid var(--accent);border-radius:12px;overflow:hidden;margin-bottom:1.2rem;font-weight:500;font-size:.9rem}
+.tabs span{flex:1;text-align:center;padding:.5rem}.tabs .on{background:var(--accent);color:var(--on-accent)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.2rem}
+.kpi div{background:var(--tint);border-radius:14px;padding:.7rem .9rem;font-size:.8rem;color:var(--muted)}
+.kpi b{display:block;font-size:1.3rem;color:var(--ink)}
+.tag{display:inline-block;font-size:.75rem;font-weight:500;padding:.15rem .6rem;border-radius:99px;background:#d7efe4;color:#0c5a38}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;max-width:300px}
+.bubble b{color:var(--accent)}.bubble time{display:block;text-align:right;font-size:.75rem;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column}
+.plan.star{border:2px solid var(--gold)}
+.price{font:500 2rem var(--f);margin:.3rem 0 1rem}.price small{font:400 .95rem var(--f);color:var(--muted)}
+.plan ul{list-style:none;margin:0 0 1.4rem;padding:0;flex:1}
+.plan li{padding:.35rem 0 .35rem 1.6rem;position:relative;font-size:.98rem}
+.plan li::before{content:"";position:absolute;left:0;top:.8rem;width:.8rem;height:.45rem;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.ref{background:var(--green);color:#fff;border-radius:22px;padding:1.6rem;margin-top:1rem;display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ref p{color:#cfe2df;margin:.3rem 0 0}.ref .btn{background:var(--gold);border-color:var(--gold);color:#15292b}
+.story{background:var(--green);color:#fff;border-radius:28px;padding:clamp(1.6rem,5vw,3.2rem)}
+.story blockquote{margin:0;font:300 clamp(1.25rem,4vw,2.2rem)/1.25 var(--f);letter-spacing:-.02em}
+.story p{color:#cfe2df;margin:1.2rem 0 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:.6rem}
+.faq summary{font-weight:500;cursor:pointer}.faq details p{margin:.6rem 0 0}
+.final{background:var(--gold);color:#15292b;border-radius:28px;text-align:center;padding:3rem 1.25rem}
+.final h2{margin-bottom:1.4rem}.final .btn{background:#114e4a;color:#fff;border-color:#114e4a}
+footer{background:#15292b;color:#cfe2df;padding:2rem 0 calc(2rem + env(safe-area-inset-bottom,0px));margin-top:4.5rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+footer a{margin-right:1rem}
+.pill,.tag,.phone small,.bubble time,.panel .sample,.kpi b{font-family:var(--m);font-weight:500}
+.pill{font-size:.82rem;letter-spacing:.04em}
+
+/* typography to match yanju-redesign */
+body{font-size:1rem;line-height:1.5;letter-spacing:0}
+h1{font-weight:300;line-height:.95;letter-spacing:-.035em;font-size:clamp(2.6rem,9vw,5.2rem)}
+h2{font-weight:300;line-height:1.02;letter-spacing:-.03em;font-size:clamp(2rem,6vw,3.6rem)}
+h3{font-weight:500;letter-spacing:-.01em}
+.brand{font-weight:500;letter-spacing:-.02em}
+.btn,nav a,.right,.steps strong,.lbl,.row,.tabs,.faq summary{font-weight:500}
+.steps li::before{font-family:var(--m);font-weight:400}
+.price{font-weight:300;letter-spacing:-.01em;font-size:2.4rem}.price small{font-weight:400;letter-spacing:.02em;margin-left:.25rem}
+.story blockquote{font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.pill{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.hero p{font-size:1.2rem}
+p{color:var(--muted)}
+
+/* reviews */
+.rcard{margin:0;background:var(--green);color:#fff;border-radius:24px;padding:1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
+.rcard blockquote{margin:0;font:300 1.25rem/1.35 var(--f);letter-spacing:-.01em}
+.rcard figcaption{font:400 .75rem var(--m);letter-spacing:.06em;color:#cfe2df}
+@media(max-width:820px){nav{display:none}.hero .wrap,.split,.grid3,.plans{grid-template-columns:1fr}.split.flip>:first-child{order:0}section{padding:3rem 0}.hero p{font-size:1.05rem}h3{font-size:1.1rem}.card{padding:1.2rem}.plan{padding:1.3rem}.disc{max-width:420px;margin:0 auto;width:100%}.phone{width:78%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="hdr"><div class="hdr-in">
-  <a class="brand" href="#dashboard" aria-label="Yanju dashboard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0YyQjMzRCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1Ni40IDI2MC4zKSBzY2FsZSgwLjMyKSByb3RhdGUoLTkwKSByb3RhdGUoMy4yNykgdHJhbnNsYXRlKC02OTUuNSAtNjc5LjUpIj48cGF0aCBkPSJNOTY3LjAgNjgwLjBMOTU4LjAgNzA0LjBMOTQ1LjAgNzI0LjBMOTIzLjAgNzUxLjBMODkwLjAgNzgzLjBMNjM5LjAgNzIxLjBMNjMyLjAgNjEyLjBMODcxLjAgNTQ2LjBMOTIyLjAgNTg2LjBMOTUyLjAgNjE5LjBMOTY3LjAgNjUxLjBaIiBmaWxsPSIjMEY0QzRBIi8+PGNpcmNsZSBjeD0iODcyIiBjeT0iNjY0IiByPSIzNSIgZmlsbD0iI0M4NDczRiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+CjxjaXJjbGUgY3g9IjY3NyIgY3k9IjM1NiIgcj0iMjMxLjAiIHN0cm9rZT0iI0YyQjMzRCIgc3Ryb2tlLXdpZHRoPSI1OCIvPjxjaXJjbGUgY3g9IjcxNCIgY3k9IjEwMDMiIHI9IjIzMS4wIiBzdHJva2U9IiNGMkIzM0QiIHN0cm9rZS13aWR0aD0iNTgiLz4KPGNpcmNsZSBjeD0iNjc3IiBjeT0iMzU2IiByPSIyMzEuMCIgc3Ryb2tlPSIjMEY0QzRBIiBzdHJva2Utd2lkdGg9IjMyIi8+PGNpcmNsZSBjeD0iNzE0IiBjeT0iMTAwMyIgcj0iMjMxLjAiIHN0cm9rZT0iIzBGNEM0QSIgc3Ryb2tlLXdpZHRoPSIzMiIvPjwvZz4KPHBhdGggZD0iTTU3NC4wIDI4NS4wTDU5MC4wIDI2My4wTDYwNS4wIDI0OS4wTDYxOS4wIDI0MC4wTDY0MC4wIDIzMS4wTDY3My4wIDIyNi4wTDY5Ny4wIDIyOS4wTDcyNi4wIDIzOS4wTDc0Ny4wIDI1Mi4wTDc3Ni4wIDI4Mi4wTDc3Ni4wIDI3OS4wTDc1OS4wIDI1NC4wTDczMi4wIDIzMi4wTDY5OS4wIDIxOC4wTDY4Mi4wIDIxNS4wTDY2NC4wIDIxNS4wTDYzNC4wIDIyMS4wTDYxOS4wIDIyOC4wTDYwMy4wIDIzOS4wTDU4NC4wIDI2MS4wTDU3Ny4wIDI3NC4wWiIgZmlsbD0iIzBGNEM0QSIvPjxwYXRoIGQ9Ik02MTguMCA4OTcuMEw2MTkuMCA4OTkuMEw2MjYuMCA4OTAuMEw2NDEuMCA4NzcuMEw2NjcuMCA4NjIuMEw2ODYuMCA4NTYuMEw3MTAuMCA4NTMuMEw3MzguMCA4NTYuMEw3NjAuMCA4NjMuMEw3ODguMCA4ODAuMEw4MTUuMCA5MDguMEw4MDQuMCA4ODkuMEw3ODAuMCA4NjUuMEw3NTQuMCA4NTEuMEw3MjQuMCA4NDQuMEw2OTIuMCA4NDUuMEw2NjUuMCA4NTQuMEw2NTMuMCA4NjEuMEw2MzYuMCA4NzUuMFoiIGZpbGw9IiMwRjRDNEEiLz48L2c+PC9zdmc+" width="32" height="32" alt=""><span data-app-name>Yanju</span></a>
-  <nav class="menu" aria-label="Main">
-    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
-    <a href="#scan" data-nav="scan">Scan</a>
-    <a href="#insights" data-nav="insights">Insights</a>
-    <a href="#history" data-nav="history">History</a>
-    <a href="#settings" data-nav="settings">Reminders</a>
-    <a href="#invite" data-nav="invite">Invite</a>
-    <a href="#pricing" data-nav="pricing">Plans</a>
-  </nav>
-  <span class="nav-r"><a class="acct-chip" href="#account" id="acctbtn" aria-label="Sign in">Sign in</a><a class="acct-chip solid" href="#account/signup" id="signupbtn">Sign up</a><a href="#dashboard" id="navbtn" hidden>Home</a></span>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="#top" aria-label="Yanju home"><img class="logo" width="36" height="36" alt="" src="data:image/webp;base64,UklGRogEAABXRUJQVlA4IHwEAABwFgCdASpIAEgAPj0ajEQiIaETOZ4AIAPEsgBClqLfUuL64QM7+SHmr/mfsA/KW8A/gHoA/RX/Zf7D2PP2A9wHoAf2T+X9Yp6AH6weqr/pv14+DX9uv2O+A79b7u8+81z/+RzOe8EWzWwLHB51Pz352fnv/o+4X+q3/A7Bfo7nDzkEoDDn38LNSymFYtcLw0+fq/RU68SVcbQVtJhzbW5c4ey2p9ACgHcX/kQ/ewMIxu12ZqtsgUa/iMItgAD+95CX//4pT/jef+N5/ilP//6rX/la/8rXy5ASuM5ybhfB9/kIWFt/FzYVsgB3bp/8Y5z+k1I60BrPREYVZ+WJ2W0kysmfLZTUsGsc5StrB/nIddVpO4lPazdWBufLytUf9LRRsEiAc8ACT5NJFSrWo2SepXGAAUNxY6k9OQ83dX7svrGTGSt6s9q53+nCZHCMfrbMKQ4gInPzw6Qn5vJwzATiDfBkeM2y97p34kXO8iyP/sT1JS6n3nsLDysx8O+t2lak1x+ZJT+DatyGT9TMDttLgoDUHv4cbcq5Hkyl/vL/eE6KOHKnhv8Ki/H6VG5LMNBeWRo57qZKvxenIpOWrde9pEiMGsSqroaiolJNv2gk4qr50UjfEzj+/r2uzMQ6TlIISS8DWkYtDXFn3Jldt/PCnmRuOOpI6nrBOcF7utijos7Dg3gRFMb65WPWpIhGCT61D9y8ZgB5L+TcKu9QrjqO5vfi59lsUZhw6Wwnaa6inYm3xSdBhGjzthnHm2Qq2rTMU/FH7QXXhy+9nlXjanMKW8yNSf+dmaVTDc4ghwLrvlSOvyzbwVFb+pRH19eddaDyUtl+/eQMkJEt9laXDBw/wrvfVHxREBz24pvlNot0xJEstjWR4yi6rMPRFN+qtAnMmL9FsZiUJrTLiEM3iTWQIn8rVlHNxGwn4ODnpXKrqqNJyldhgw+NEHZVWzEkbmV71/7HQ1NXAhTGOn7NwdCYxxeUPmLTzAfwa/dP4Ias7R0v8kWP2HJ6UErW9f35ux76f3MjXEBUMp1JIzHy7hfmlJbiC3dyCG7FV//tc9c7/fQeGsEKsZidTQdO3Ajbdv/9kBfL1qQ0EbNox8i5Amu64gEmXsjfypvV0/9CzCOH7TT4va8JvKg/raiZFH9/aR0tlJ5rFCm/ll9JL+bsrUAD8BJ7ompTmfRnsrV+RBpI9dIfJJGAnCJ4IyhoKMF6FZUEtXcJVHH641fb726X4YDcDIRZFRDwIrGHOgg2Z0VjA+0TxxtyOOzf/YMnF1JzCEypTL3CoXvMixnFM7bGTQwURxEc7UFl4WW4ShlLjxq/fFzLSr+IlyPWeygbTKWV/mkb2QxSddgTnCgMGqV7zc/xk01oc6ozviE+pc4LfYm4V+Z43H+NA7qEXC+Ht94vI+gyEWytqT3fnrKozEeZFRPzjf8ehH54xbkM0nYZr8Ws6VQ3GLCpMto9aNV8Cpt8cCbAPXnyRrGvJgyuZw/EEsJ2CH1X/68Tf5DwjO0bjlIbZgXvPgJANCSAAAAAAA==">Yanju</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="right"><a href="/yanju-app.html#account">Log in</a><a class="btn sm" href="/yanju-app.html#account/signup">Start free</a></div>
 </div></header>
-
-<div class="wrap">
-
-<!-- DASHBOARD -->
-<main id="dashboard" class="hide">
-  <p class="welcome hide" id="welcome" aria-live="polite"></p>
-  <div class="pagehead"><h1>Dashboard</h1><span class="badge" id="sample-badge">Sample data</span></div>
-  <label class="cur-pick">Show totals in <select id="total-cur" aria-label="Currency for totals"></select></label>
-  <div class="stats">
-    <div class="stat"><b id="s-month">–</b><span>Per month</span></div>
-    <div class="stat"><b id="s-year">–</b><span>Per year (estimate)</span></div>
-  </div>
-  <p class="note" id="fx-note"></p>
-  <div class="actions"><a class="btn" href="#scan">Scan a screenshot</a><a class="btn ghost" href="#insights">Insights</a><a class="btn ghost" href="#history">History</a><a class="btn ghost" href="#settings">Reminders</a><a class="btn ghost" href="#invite">Invite friends</a><a class="btn ghost" href="#pricing">Plans</a></div>
-  <div id="due-box"></div>
-  <div id="dup-box"></div>
-  <div id="remind-box"></div>
-  <h2>Upcoming renewals</h2>
-  <div class="renewals" id="dash-list"></div>
-  <p class="note" id="unpriced"></p>
-  <p class="note plan-note"><span id="plan-note"></span> <a href="#pricing">Plans</a> · <a href="#invite">Invite friends</a></p>
-  <div class="cal-tip" id="cal-tip" hidden>
-    <b>Never miss a renewal</b>
-    <p>Phone notifications are easy to miss. Adding your renewals to your calendar is the best way to be sure you see them. It works even when the app is closed.</p>
-    <button class="btn" id="cal-tip-btn">Add all to my calendar</button>
-    <p class="note" id="cal-tip-msg" style="margin:8px 0 0"></p>
-  </div>
-</main>
-
-<!-- SCAN -->
-<main id="scan" class="hide">
-  <h1>Scan a screenshot</h1>
-  <p class="lead">Pick one or more screenshots of your subscriptions or billing pages. They are read on your device and are not saved by this app.</p>
-  <div class="filebtn">
-    <div class="dropzone">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-      <b>Choose screenshots</b>
-      <span class="s">PNG, JPG or WebP. You can pick several at once.</span>
-      <span class="btn">Browse photos</span>
-    </div>
-    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Choose screenshots">
-  </div>
-  <p class="note plan-note"><span id="scan-plan"></span> <a href="#pricing">Plans</a> · <a href="#invite">Invite friends</a></p>
-  <p class="note" id="scan-msg"></p>
-  <div id="review-wrap" class="hide">
-    <div id="review"></div>
-    <div id="save-row"><button class="btn" id="save">Save ticked subscriptions</button></div>
-    <details><summary>What we read</summary><pre id="raw"></pre></details>
-  </div>
-</main>
-
-<!-- INSIGHTS -->
-<main id="insights" class="hide">
-  <h1>Insights</h1>
-  <p class="lead">See what your subscriptions cost, and what is business and what is personal.</p>
-  <label class="cur-pick">Show amounts in <select id="ins-cur" aria-label="Currency for insights"></select></label>
-  <div id="ins-body"></div>
-  <p class="navlinks"><a class="btn ghost" href="#report">Business report</a> <a class="btn ghost" href="#history">History and export</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
-</main>
-
-<!-- BUSINESS REPORT -->
-<main id="report" class="hide">
-  <h1>Business report</h1>
-  <p class="lead no-print">What your business subscriptions cost, in one place. Share it with your accountant or keep it for your records.</p>
-  <label class="cur-pick no-print">Show amounts in <select id="rep-cur" aria-label="Currency for the report"></select></label>
-  <div id="rep-body"></div>
-  <p class="navlinks no-print"><a class="btn ghost" href="#insights">Back to insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
-</main>
-
-<!-- HISTORY -->
-<main id="history" class="hide">
-  <h1>History</h1>
-  <p class="lead">A record of what you confirmed as paid, cancelled or ended. Saved on this device, and to your account when you are signed in.</p>
-  <h2 style="margin-top:.5rem">Export</h2>
-  <div class="exports"><button class="btn" id="exp-subs">Download subscriptions (CSV)</button><button class="btn" id="exp-hist">Download history (CSV)</button></div>
-  <p class="note" id="hist-lock"></p>
-  <p class="note" id="exp-msg">Spreadsheet files you can give to an accountant or use for your expense records.</p>
-  <div id="hist-body"></div>
-  <p class="navlinks"><button class="btn ghost" id="hist-clear">Clear history</button> <a class="btn ghost" href="#insights">Insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
-</main>
-
-<!-- SETTINGS -->
-<main id="settings" class="hide">
-  <h1>Reminders</h1>
-  <p class="lead">Choose when, and how, you want to be reminded.</p>
-  <div class="card">
-    <b>When</b>
-    <label class="inc"><input type="checkbox" data-d="7"> 7 days before</label>
-    <label class="inc"><input type="checkbox" data-d="3"> 3 days before</label>
-    <label class="inc"><input type="checkbox" data-d="1"> 1 day before</label>
-    <label class="inc"><input type="checkbox" data-d="0"> On the day</label>
-  </div>
-  <h2>How</h2>
-  <div class="card">
-    <div class="ch-head"><b>Push notifications</b><label class="inc"><input type="checkbox" id="push-on"> On</label></div>
-    <p class="note" id="notif-status" style="margin:0"></p>
-    <div class="two2"><label>Morning<input type="time" id="t-am"></label><label>Evening<input type="time" id="t-pm"></label></div>
-    <label class="inc"><input type="checkbox" id="pm-on"> Also remind me in the evening (twice a day)</label>
-    <button class="btn ghost" id="notif-test">Send a test</button>
-    <p class="note" id="push-note" style="margin:0"></p>
-  </div>
-  <div class="card">
-    <div class="ch-head"><b>Calendar</b><span class="badge">Recommended</span></div>
-    <p class="note" style="margin:0">Notifications are easy to miss, and a calendar alert is the most reliable reminder. Works even when the app is closed. Adds every active subscription to your phone’s calendar as a repeating event, with alerts for the days you chose above. Open the file and choose “Add to calendar”.</p>
-    <label class="inc"><input type="checkbox" id="cal-ask"> After I tap “It renewed”, offer to update my calendar</label>
-    <button class="btn" id="cal-btn">Download calendar file</button>
-    <p class="note" id="cal-msg" style="margin:0"></p>
-  </div>
-  <div class="card">
-    <div class="ch-head"><b>Email</b><span class="badge">Not active yet</span></div>
-    <label>Your email address<input type="email" id="email-addr" placeholder="you@example.com" autocomplete="email"></label>
-    <p class="note" style="margin:0">Your address is saved on this device. Emails need a domain name for the sender address, so they start after one is bought.</p>
-  </div>
-  <div class="card off">
-    <div class="ch-head"><b>WhatsApp</b><span class="badge">Coming soon</span></div>
-    <p class="note" style="margin:0">Reminders on WhatsApp.</p>
-  </div>
-  <p class="navlinks"><a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
-</main>
-
-<!-- INVITE FRIENDS -->
-<main id="invite" class="hide">
-  <div class="pagehead"><h1>Invite friends</h1></div>
-  <p class="lead">Share your link. When friends join and pay, you earn points to spend on a plan, a free slot or a report.</p>
-  <div id="ref-card"></div>
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><div><b>Share your link</b><p>Copy it, or send it straight to WhatsApp.</p></div></li>
-    <li><div><b>Your friend joins and saves a subscription</b><p>You earn points, and they start with a longer free trial.</p></div></li>
-    <li><div><b>Your friend pays for a plan</b><p>You earn more points once the hold period ends.</p></div></li>
-  </ol>
-  <p class="navlinks"><a class="btn ghost" href="#pricing">See plans</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
-</main>
-
-<!-- PLANS -->
-<main id="pricing" class="hide"></main>
-
-<!-- ACCOUNT -->
-<main id="account" class="hide" aria-live="polite"></main>
-
-<!-- ALTERNATIVES -->
-<main id="alternatives" class="hide" aria-live="polite"></main>
-
-<div id="editor" class="modal hide" role="dialog" aria-modal="true" aria-label="Edit subscription"><div class="card sheet" id="edit-form"></div></div>
-
-<footer><span data-app-name></span> · <span data-tagline></span><br>Logos belong to their respective owners. This app is not affiliated with them. Logos provided by <a href="https://logo.dev" rel="noopener">Logo.dev</a>. Exchange rates by <a href="https://www.exchangerate-api.com" rel="noopener">Exchange Rate API</a>.<br><a href="#pricing">Plans</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></footer>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<span class="pill">Free to start</span>
+<h1>Never get charged by surprise again.</h1>
+<p>Yanju is a subscription tracker that watches every renewal for you. Get a heads-up before each charge, and see cheaper options when they exist.</p>
+<div class="cta"><a class="btn" href="/yanju-app.html#account/signup">Start free</a><a class="btn ghost" href="#how">See how it works</a></div>
+<p class="note">No bank details needed.</p>
 </div>
+<div class="disc" aria-hidden="true"><div class="phone"><small>Good morning</small><h3>Charging soon</h3>
+<div class="row hi"><div>Netflix<span>in 2 days</span></div>₦4,400</div>
+<div class="row"><div>Spotify Family<span>in 5 days</span></div>₦2,900</div>
+<div class="row"><div>Canva Pro<span>in 12 days</span></div>₦6,000</div>
+<div class="row tot">This month<span style="color:#15292b">₦13,300</span></div></div></div>
+</div></section>
 
-<nav class="tabbar" aria-label="App">
-  <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
-  <a href="#scan" data-nav="scan" class="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Scan</span></a>
-  <a href="#insights" data-nav="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Insights</span></a>
-  <a href="#invite" data-nav="invite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c2.5 0 4 2.5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-2.5 0-4 2.5-4 5z"/></svg><span>Invite</span></a>
-  <a href="#account" data-nav="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
-</nav>
+<section id="features"><div class="wrap">
+<p style="margin:0 0 .5rem;font-weight:500;color:var(--ink)">Recognises Netflix, Spotify, Canva, ChatGPT and many more</p>
+<h2>Know before you pay.</h2>
+<p>Everything you need to stay on top of your subscriptions, in one calm place.</p>
+<div class="grid3">
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Renewal reminders</h3><p>Alerts on your phone and in your calendar, so a renewal never catches you out.</p></article>
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Cheaper alternatives</h3><p>Free and low-cost options for each app, with a note on whether they work in your country.</p></article>
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>Built for freelancers</h3><p>Tag work tools, see the cost per client, and send a report to your accountant.</p></article>
+</div></div></section>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="logos.js"></script>
-<script src="logos-online.js"></script>
-<script src="parser.js"></script>
-<script src="store.js"></script>
-<script src="plans.js"></script>
-<script src="sync.js"></script>
-<script src="insights.js"></script>
-<script src="alternatives.js"></script>
-<script src="report.js"></script>
-<script src="app.js"></script>
-<script src="auth.js"></script>
-<script src="pricing.js"></script>
-<script src="referral.js"></script>
-<script src="shell.js"></script>
+<section id="how"><div class="wrap">
+<h2>How Yanju works</h2>
+<p>Three steps from a payment alert to money saved.</p>
+<ol class="steps">
+<li><div><strong>Add</strong><p>Scan a screenshot of a payment alert, or type the subscription in.</p></div></li>
+<li><div><strong>Get warned</strong><p>Yanju reminds you before it renews, by notification and calendar.</p></div></li>
+<li><div><strong>Save</strong><p>See cheaper options and what your work tools really cost.</p></div></li>
+</ol></div></section>
+
+<section><div class="wrap split">
+<div><span class="pill soft">Explore alternatives</span><h2>Find a cheaper or free alternative.</h2>
+<p>Open any subscription and Yanju suggests free and low-cost alternatives. Each one comes with a note on whether it is available in your country, so you do not waste time on tools you cannot use.</p></div>
+<div class="panel" aria-hidden="true"><div class="lbl"><span>Example design app</span><span class="tag">Available in Nigeria</span></div>
+<div class="lbl" style="font-weight:400;margin-top:1rem"><span>Free plan</span><b>Yes</b></div>
+<div class="lbl" style="font-weight:400;margin-top:.4rem"><span>Pricing</span><b>Check current pricing</b></div>
+<p style="color:var(--accent);font-weight:500;margin:1rem 0">Potential free alternative</p><span class="btn ghost" style="display:block;text-align:center">Explore alternative</span></div>
+</div></section>
+
+<section><div class="wrap split flip">
+<div><span class="pill soft">Personal or business</span><h2>Keep personal and business spending apart.</h2>
+<p>Mark each subscription as Personal or Business, then see what your work tools cost on their own. Handy for freelancers, creators and small business owners who pay for software from one card.</p></div>
+<div class="panel" aria-hidden="true"><div class="tabs"><span class="on">All</span><span>Business</span><span>Personal</span></div>
+<div class="lbl"><span>Business</span><span>₦18,500 · 72%</span></div><div class="bar"><i style="width:72%"></i></div>
+<div class="lbl"><span>Personal</span><span>₦7,300 · 28%</span></div><div class="bar"><i class="g" style="width:28%"></i></div><p class="sample">Sample numbers</p></div>
+</div></section>
+
+<section><div class="wrap split">
+<div><span class="pill soft">Business report</span><h2>A subscription expense report for your accountant.</h2>
+<p>Download your business costs as a PDF or a spreadsheet, with the cost for each client or project. Tax time and client billing become a two-minute job.</p></div>
+<div class="panel" aria-hidden="true"><div class="kpi"><div>Per month<b>₦18,500</b></div><div>Per year<b>₦222,000</b></div></div>
+<div class="lbl"><span>Client A</span><span>₦12,500</span></div><div class="bar"><i style="width:68%"></i></div>
+<div class="lbl"><span>Client B</span><span>₦4,000</span></div><div class="bar"><i style="width:22%"></i></div>
+<div class="lbl"><span>General business</span><span>₦2,000</span></div><div class="bar"><i style="width:11%"></i></div>
+<div style="display:flex;gap:.6rem"><span class="btn sm">PDF</span><span class="btn sm ghost">Spreadsheet</span></div><p class="sample">Sample numbers</p></div>
+</div></section>
+
+<section><div class="wrap split flip">
+<div><span class="pill soft">WhatsApp reminders</span><h2>Renewal reminders on WhatsApp.</h2>
+<p>Premium members get a WhatsApp message before each charge, so a renewal never slips past, even when you are not in the app.</p></div>
+<div class="panel" aria-hidden="true"><div class="bubble"><b>Yanju</b><br>Heads up: Netflix (₦4,400) renews in 2 days. Open Yanju to review it before you are charged.<time>08:00</time></div></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Simple plans.</h2><p>Start free. Upgrade only when you need more.</p>
+<div class="plans">
+<div class="plan"><h3>Free</h3><div class="price">₦0</div><ul><li>Track up to 2 subscriptions</li><li>Scan a screenshot or add by hand</li><li>Phone and calendar reminders</li><li>Personal and business tags</li></ul><a class="btn ghost" href="/yanju-app.html#account/signup">Start free</a></div>
+<div class="plan star"><span class="pill" style="align-self:flex-start">Most popular</span><h3>Premium</h3><div class="price">₦1,000 <small>/month</small></div><ul><li>Everything in Free</li><li>Unlimited subscriptions</li><li>Full spending history</li><li>All alternatives</li><li>WhatsApp reminders</li></ul><a class="btn" href="/yanju-app.html#account/signup">Get Premium</a></div>
+<div class="plan"><h3>Business</h3><div class="price">₦3,000 <small>/month</small></div><ul><li>Everything in Premium</li><li>Business report as PDF and spreadsheet</li><li>Cost per client or project</li><li>Built for freelancers and small businesses</li></ul><a class="btn ghost" href="/yanju-app.html#account/signup">Get Business</a></div>
+</div>
+<div class="ref"><div><h3>Invite a friend</h3><p>Earn referral points and swap them for a free month of Premium.</p></div><a class="btn" href="/yanju-app.html#account">Get my link</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>How people could use Yanju.</h2>
+<div class="grid3">
+<article class="card"><span class="tag" style="background:var(--tint);color:var(--ink)">Example</span><p style="color:var(--ink);margin-top:.8rem">A freelance designer marks Canva and Figma as Business, then sends her accountant a cost-per-client report.</p></article>
+<article class="card"><span class="tag" style="background:var(--tint);color:var(--ink)">Example</span><p style="color:var(--ink);margin-top:.8rem">A student sees every app he pays for in one list and drops the ones he barely opens.</p></article>
+<article class="card"><span class="tag" style="background:var(--tint);color:var(--ink)">Example</span><p style="color:var(--ink);margin-top:.8rem">A shop owner gets a reminder two days before a yearly plan renews, and decides in time whether to keep it.</p></article>
+</div></div></section>
+
+<section><div class="wrap split">
+<div><span class="pill soft">Privacy</span><h2>Private by design.</h2>
+<p>Your subscriptions are saved to your own account. Yanju never asks for card or bank details, and you can download or delete your data any time.</p></div>
+<div class="panel"><ul style="list-style:none;margin:0;padding:0;font-weight:500;line-height:2.1"><li>✓ Saved to your own account</li><li>✓ Download or delete your data any time</li><li>✓ No bank details needed</li></ul></div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+<h2>Questions</h2>
+<details><summary>Is Yanju free?</summary><p>Yes. You can start free and track up to 2 subscriptions. Premium and Business plans add unlimited subscriptions, full history and reports.</p></details>
+<details><summary>How do I add a subscription?</summary><p>Scan a screenshot of a payment alert, or type the subscription in by hand.</p></details>
+<details><summary>Does Yanju need my bank details?</summary><p>No. Yanju never asks for card or bank details and cannot move money.</p></details>
+<details><summary>Will Yanju work on my phone?</summary><p>Yes. Open it in your browser and add it to your home screen.</p></details>
+<details><summary>Can Yanju cancel my subscriptions?</summary><p>No. Yanju does not cancel anything for you. It reminds you before each renewal and shows cheaper options, so you can cancel with the provider yourself in time.</p></details>
+<details><summary>Can I delete my data?</summary><p>Yes. You can download or delete your data any time from your account page.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final"><h2>Stop the surprise charges.</h2><a class="btn" href="/yanju-app.html#account/signup">Start free</a></div></div></section>
+</main>
+
+<footer><div class="wrap"><div><strong style="color:#fff">Yanju</strong> &nbsp; © 2026 Yanju</div><div><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="mailto:support@yanju.app">support@yanju.app</a></div></div></footer>
+<script>
+// Invite links (/?ref=CODE) and Paystack returns (/?pay=done...) arrive on this page first.
+// Keep the invite code for the app (same site, same storage), and send a payment return straight to the app.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ref = (q.get("ref") || "").toUpperCase();
+    if (q.get("pay") === "done" && (q.get("reference") || q.get("trxref"))) { location.replace("/yanju-app.html" + location.search + "#pricing"); return; }
+    if (/^[A-HJKMNP-Z2-9]{8}$/.test(ref)) { try { if (!localStorage.getItem("yanju.ref")) localStorage.setItem("yanju.ref", ref); } catch (e) {} }
+    if (q.has("ref")) { q.delete("ref"); var s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

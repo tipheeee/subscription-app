@@ -2,7 +2,7 @@
   "name": "Yanju",
   "short_name": "Yanju",
   "description": "Your heads up before every charge.",
-  "start_url": "./",
+  "start_url": "./yanju-app.html#dashboard",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F2B33D",
