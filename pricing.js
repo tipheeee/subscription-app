@@ -32,7 +32,7 @@
     box.innerHTML = `<h1 style="font-size:34px">Plans</h1>
       <p class="lead" style="font-size:16px">Start free. Pay only when you need more. Plans are prepaid and never renew by themselves, so you will not be charged again unless you choose to.</p>
       ${banner ? `<div class="card lock" role="status"><b>${esc(banner.title)}</b>${banner.text ? `<p style="margin:0">${esc(banner.text)}</p>` : ""}</div>` : ""}
-      <div id="ref-card"></div>
+      <div class="card"><b>Invite friends</b><p class="note" style="margin:0">Earn points when friends join and pay, then spend them on a plan, a free slot or a report.</p><div><a class="btn ghost" href="#invite">Invite friends</a></div></div>
       ${cur !== "free" ? `<p class="note"><b>You are on ${cur === "business" ? "Business" : "Premium"}${until ? ` until ${esc(fmtDay(until))}` : ""}.</b> Buying again adds time to the end.</p>` : ""}
       <div class="plans">
         <div class="card plan">
@@ -64,9 +64,8 @@
         <div><button class="btn ghost" data-pay="pack">Buy ${pack.credits} reports · ${N(pack.amount)}</button> <a class="btn ghost" href="#report">See an example report</a></div>
         <p class="amsg" data-msg="pack" role="status"></p>
       </div>
-      <p class="note">Payments are taken by Paystack, so you can pay by card, bank transfer or USSD. We never see your card details. See the <a href="terms.html">Terms</a> for refunds.</p>
+      <p class="note">Payments are taken by Paystack, so you can pay by card, bank transfer or USSD. We never see your card details. See the <a href="/terms.html">Terms</a> for refunds.</p>
       <p><a class="btn ghost" href="#dashboard">Back to dashboard</a></p>`;
-    if (window.Referral) window.Referral.mount();
   }
 
   const say = (which, text, kind) => { const m = document.querySelector(`[data-msg="${which}"]`); if (m) { m.textContent = text; m.className = "amsg" + (kind ? " " + kind : ""); } };
@@ -109,14 +108,41 @@
     await Plans.refresh();
   }
 
+  // ---- Buy buttons on the website: /app/#buy/premium, #buy/business, #buy/pack go straight to Paystack ----
+  // If the person is not signed in yet, we keep what they chose for 30 minutes, let them sign up or sign in, then carry on to Paystack.
+  const BUY_KEY = "yanju.buy", sleep = ms => new Promise(r => setTimeout(r, ms));
+  const readBuy = () => { try { const o = JSON.parse(localStorage.getItem(BUY_KEY) || "null"); return o && /^(premium|business|pack)$/.test(o.w) && Date.now() - o.t < 30 * 60 * 1000 ? o.w : ""; } catch (e) { return ""; } };
+  const clearBuy = () => { try { localStorage.removeItem(BUY_KEY); } catch (e) { /* ignore */ } };
+  let buying = false;
+  async function continueBuy() {
+    const which = readBuy(); if (!which || buying || !window.Plans || !Plans.signedIn()) return;
+    buying = true; clearBuy();
+    if (location.hash !== "#pricing") { location.hash = "#pricing"; await sleep(80); }
+    banner = { title: "Taking you to Paystack…", text: "One moment." }; await loadPrices(); render();
+    const body = which === "pack" ? { kind: "pack" } : { kind: "plan", plan: which, months: 1 };
+    const r = await Plans.api("/api/pay/start", { method: "POST", body: JSON.stringify(body) });
+    if (r.ok && r.data.url) { location.href = r.data.url; return; }
+    buying = false;
+    banner = { title: "We couldn’t open Paystack.", text: (r.data.message || "Please try again below.") }; render();
+  }
+  async function fromLink() {
+    const m = /^#buy\/(premium|business|pack)$/.exec(location.hash); if (!m) return;
+    try { localStorage.setItem(BUY_KEY, JSON.stringify({ w: m[1], t: Date.now() })); } catch (e) { /* ignore */ }
+    location.hash = "#pricing"; await sleep(80);
+    banner = { title: "Getting your payment ready…", text: "One moment." }; await loadPrices(); render();
+    for (let i = 0; i < 14 && !Plans.signedIn(); i++) await sleep(300);   // wait for sign-in to load
+    if (Plans.signedIn()) { await continueBuy(); return; }
+    banner = null; location.hash = "#account/signup";                       // not signed in: sign up first, then Paystack
+  }
+
   async function show() { if (location.hash !== "#pricing") return; await loadPrices(); render(); }
 
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-pay]"); if (b) { pay(b.dataset.pay, b); return; }
     const t = e.target.closest && e.target.closest("[data-trial]"); if (t) trial(t);
   });
-  addEventListener("hashchange", () => { if (location.hash !== "#pricing") banner = null; show(); });
-  addEventListener("yanju:synced", () => { if (location.hash === "#pricing") render(); });
-  const boot = () => { handleReturn().then(show); };
+  addEventListener("hashchange", () => { if (location.hash !== "#pricing") banner = null; if (/^#buy\//.test(location.hash)) { fromLink(); return; } show(); });
+  addEventListener("yanju:synced", () => { if (readBuy()) { continueBuy(); return; } if (location.hash === "#pricing") render(); });
+  const boot = () => { handleReturn().then(() => { if (/^#buy\//.test(location.hash)) fromLink(); else show(); }); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

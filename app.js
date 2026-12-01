@@ -851,7 +851,7 @@
   });
 
   // ---------- Pages ----------
-  const PAGES = ["home", "dashboard", "insights", "history", "scan", "settings", "alternatives", "report", "account", "pricing"];
+  const PAGES = ["home", "dashboard", "insights", "history", "scan", "settings", "alternatives", "report", "account", "pricing", "invite"];
   let reportUnlocked = false;   // true after spending a credit, until the person leaves the report page
   document.addEventListener("click", async e => {
     if (!e.target || e.target.id !== "use-credit") return;

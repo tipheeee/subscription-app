@@ -3,238 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Subscription tracker</title>
-<meta name="theme-color" content="#0F4C4A">
+<title>Yanju app – Your subscriptions and renewal dates</title>
+<meta name="description" content="Your Yanju dashboard: every subscription, the next charge date, and reminders before each renewal. No bank details needed.">
+<!-- The public pages (home, pricing, FAQ) are the ones for search engines. The signed-in app is kept out of search results. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://yanju.app/app/">
+<meta name="application-name" content="Yanju">
+<meta name="theme-color" content="#114e4a">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yanju">
+<meta property="og:title" content="Yanju – Your heads up before every charge">
+<meta property="og:description" content="Track every subscription and get a heads-up before each renewal.">
+<meta property="og:url" content="https://yanju.app/">
+<meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-title" content="Yanju">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<style>
-:root{--paper:#F3F6F5;--card:#fff;--ink:#16282C;--mute:#5B6E70;--teal:#0F4C4A;--sun:#F2B33D;--coral:#C8473F;--line:#D9E2E0;
---head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'DM Sans',system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{--paper:#0E1A1C;--card:#16282C;--ink:#EAF1EF;--mute:#9DB1B0;--teal:#5CC2B8;--line:#2A4044}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body)}
-.wrap{max-width:720px;margin:0 auto;padding:20px 20px 60px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 28px}
-.brand{font:800 20px var(--head);color:var(--teal)}
-a.btn,button.btn{display:inline-block;border:0;border-radius:10px;padding:13px 20px;font:700 16px var(--body);background:var(--teal);color:#fff;text-decoration:none;cursor:pointer}
-@media(prefers-color-scheme:dark){a.btn,button.btn{color:#0E1A1C}}
-.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
-button:disabled{opacity:.55;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-h1{font:800 clamp(34px,9vw,54px)/1.05 var(--head);margin:0 0 14px;letter-spacing:-.02em}
-h2{font:600 22px var(--head);margin:32px 0 12px}
-.lead{color:var(--mute);font-size:18px;max-width:46ch}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 36px}
-.renewals{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
-.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .n{flex:1 1 130px;min-width:0;overflow-wrap:break-word;font-weight:500}.row .amt,.row .chip{flex:none;margin-left:auto}.row .n small{display:block;color:var(--mute);font-weight:400}
-.amt{font-weight:700}
-.chip{font:700 13px var(--body);padding:4px 10px;border-radius:99px;background:var(--sun);color:#3A2A00;white-space:nowrap}
-.chip.late{background:var(--coral);color:#fff}.chip.far{background:var(--line);color:var(--ink)}
-.note{color:var(--mute);font-size:14px;margin-top:10px}
-.trust{display:grid;gap:12px;margin-top:8px}
-.trust div{border-left:4px solid var(--teal);padding:2px 0 2px 14px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font:800 clamp(18px,5.6vw,26px) var(--head);overflow-wrap:anywhere}.stat span{color:var(--mute);font-size:14px}
-.empty{text-align:center;padding:28px 12px}
-.badge{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#3A2A00;padding:3px 10px;border-radius:6px}
-.hide{display:none}
-footer{margin-top:48px;color:var(--mute);font-size:13px}
-.row .x{border:0;background:none;color:var(--mute);font-size:16px;padding:6px;cursor:pointer}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
-.card.off{opacity:.6}.card label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
-.card input,.card select{font:400 16px var(--body);padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
-.card input.miss,.card select.miss{border:2px solid var(--coral)}
-.card .inc{display:flex;align-items:center;gap:8px;color:var(--ink)}.card .inc input{width:auto}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:10px}
-.warn{margin:0;font-size:13px;color:var(--coral)}.bad{color:var(--coral)}
-details{margin:14px 0}pre{white-space:pre-wrap;font-size:13px;background:var(--card);padding:12px;border-radius:8px;border:1px solid var(--line)}
-.filebtn{position:relative}.filebtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-.logo{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.due{background:var(--card);border:2px solid var(--sun);border-radius:14px;padding:14px 16px;margin-bottom:12px}.due .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.due .btn{padding:10px 14px;font-size:15px}.due input[type=date]{font:400 16px var(--body);padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:4px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}.modal.hide{display:none}.sheet{width:100%;max-width:720px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:0;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.ch-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.logo.letter{border:0;font:800 18px var(--head)}
-.seg{display:inline-flex;border:2px solid var(--teal);border-radius:10px;overflow:hidden}
-.seg button{font:700 15px var(--body);padding:9px 16px;border:0;background:transparent;color:var(--teal);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
-@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#0E1A1C}}
-.ins-row{display:grid;gap:6px}.ins-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.ins-top small,.amt small,h2 small{color:var(--mute);font-weight:400;font-size:13px}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
-.card.empty{justify-items:center;text-align:center}
-.exports{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
-.plans{display:grid;gap:14px;margin-bottom:14px}.plan{align-content:start}.plan.pop{border:2px solid var(--teal)}.plan .price{font:800 32px var(--head);color:var(--teal)}.plan .price small{font:400 14px var(--body);color:var(--mute)}.plan ul{margin:0;padding-left:18px;display:grid;gap:6px}
-@media(min-width:768px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card.lock{border-left:5px solid var(--sun)}.plan-note{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.altlink{display:inline-block;margin-top:2px;font-size:14px;font-weight:700;color:var(--teal);text-decoration:none}.altlink:hover{text-decoration:underline}
-.alt-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.alt-badge{font:700 13px var(--body);padding:4px 12px;border-radius:99px;white-space:nowrap;background:var(--line);color:var(--ink)}
-.alt-badge.ok{background:rgba(15,122,90,.14);color:#0B7A57}.alt-badge.unv{background:rgba(217,119,6,.16);color:#B45309}
-@media(prefers-color-scheme:dark){.alt-badge.ok{background:rgba(52,211,153,.16);color:#6EE7B7}.alt-badge.unv{background:rgba(251,146,60,.18);color:#FDBA74}}
-.alt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
-.alt-top{display:flex;gap:12px;align-items:flex-start}.alt-top .n{min-width:0;flex:1;overflow-wrap:break-word}
-.alt-top b{display:block;font:600 19px var(--head)}.alt-sub{color:var(--mute);font-size:15px;line-height:1.35}
-.alt-rows{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
-.alt-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}.alt-row span{color:var(--mute)}.alt-row b,.alt-row a{font-weight:700;text-align:right;color:var(--ink);text-decoration:none}
-.alt-blurb{margin:6px 0 8px;font-size:15px}.alt-good{margin:0 0 10px;font-weight:700;color:#0B7A57}.alt-warn{margin:0 0 10px;font-weight:600;color:#B45309}
-@media(prefers-color-scheme:dark){.alt-good{color:#6EE7B7}.alt-warn{color:#FDBA74}}
-.alt-logo{position:relative;flex:none;width:44px;height:44px;display:block}.alt-logo .logo{width:44px;height:44px}.alt-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px;background:#fff;padding:5px;box-sizing:border-box;border:1px solid var(--line)}
-.alt-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;font-size:16px}
-.alt-cnote{background:rgba(217,119,6,.10);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#B45309}
-@media(prefers-color-scheme:dark){.alt-cnote{color:#FDBA74}}
-.cal-tip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:14px;padding:14px 16px;margin:16px 0}
-.cal-tip b{font:600 18px var(--head)}.cal-tip p{margin:6px 0 12px}
-.rp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.rp-cl{font-size:13px;color:var(--mute);margin-right:4px}
-.rp-chip{font:600 14px var(--body);padding:8px 14px;min-height:40px;border-radius:99px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}.rp-chip.on{background:var(--teal);color:#fff}
-@media(prefers-color-scheme:dark){.rp-chip.on{color:#0E1A1C}}
-.rp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.rp-k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}.rp-k span{display:block;font-size:13px;color:var(--mute)}.rp-k b{display:block;font:600 22px var(--head);overflow-wrap:anywhere;margin-top:2px}.rp-k small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.rp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;break-inside:avoid}.rp-card h3{font:500 14px var(--body);color:var(--mute);margin:0 0 10px}.rp-center{text-align:center}
-.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rp-br{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.rp-l{width:112px;flex:none;color:var(--mute);overflow-wrap:break-word}.rp-t{flex:1;height:12px;border-radius:4px;background:var(--line);min-width:0}.rp-t i{display:block;height:100%;border-radius:4px;background:var(--teal)}.rp-v{min-width:78px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.rp-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.rp-printhead{display:none}
-@media print{nav,footer,.no-print,#editor{display:none!important}body{background:#fff!important}.rp-printhead{display:block;margin:0 0 12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.acct-chip{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--teal);color:var(--teal);font:700 14px var(--body);text-decoration:none;white-space:nowrap}
-.acct-chip.solid,.acct-chip.in{background:var(--teal);color:#fff}
-.acct-chip.in{padding:0;width:40px}
-@media(prefers-color-scheme:dark){.acct-chip.solid,.acct-chip.in{color:#0E1A1C}}
-.nav-r{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px}
-nav .btn.ghost{padding:9px 16px;font-size:14px}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font:700 16px var(--body);background:#fff;color:#16282C;cursor:pointer}
-.gbtn svg{width:20px;height:20px;flex:none}
-.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);border-radius:10px;padding:4px}
-.tabs button{border:0;border-radius:8px;padding:10px;font:700 15px var(--body);background:transparent;color:var(--mute);cursor:pointer}
-.tabs button.on{background:var(--card);color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.amsg{font-size:14px;min-height:1.3em;margin:0}.amsg.err{color:var(--coral);font-weight:500}.amsg.ok{color:var(--teal);font-weight:500}
-.linkbtn{border:0;background:none;color:var(--teal);font:500 14px var(--body);text-decoration:underline;cursor:pointer;padding:4px 0;justify-self:start}
-.avatar{width:56px;height:56px;border-radius:99px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px var(--head)}
-@media(prefers-color-scheme:dark){.avatar{color:#0E1A1C}}
-.welcome{font:800 24px var(--head);color:var(--teal);margin:0 0 2px}
-.pw{position:relative;display:block}.pw input{width:100%;padding-right:74px}
-.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font:700 14px var(--body);padding:10px;cursor:pointer}
-.name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.name-row label{min-width:0}
-
-/* ===== Responsive: phone, tablet, laptop ===== */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-img{max-width:100%;height:auto}
-.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-top:max(20px,env(safe-area-inset-top));padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
-a.btn,button.btn,.btn,.seg button,.rp-chip,.tabs button,select{touch-action:manipulation}
-a.btn,button.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.renewals,.rp-card,.card{overflow-wrap:break-word}
-.rp-card{overflow-x:auto}
-.rp-card svg{max-width:100%;height:auto}
-details pre{overflow-x:auto}
-/* phones */
-@media(max-width:600px){
-  nav{flex-wrap:wrap;gap:10px;padding-bottom:20px}
-  .nav-r{width:100%;justify-content:flex-start}
-  .hero-cta .btn,#dashboard .empty .btn,.exports .btn,.rp-actions .btn,#settings .btn,#insights p>.btn,#report p>.btn,#history p>.btn{flex:1 1 100%;width:100%}
-  #dashboard .empty{display:grid;gap:10px}
-  #insights p>.btn,#report p>.btn,#history p>.btn{margin:0 0 10px}
-  .rp-two{grid-template-columns:1fr}
-  .rp-l{width:92px}.rp-v{min-width:66px}
-  .alt-row{flex-wrap:wrap}
-  .seg{display:flex;width:100%}.seg button{flex:1}
-  h2{font-size:20px}
-  .row .amt{margin-left:52px}.row .chip{margin-left:0}
-}
-@media(max-width:380px){
-  .two,.two2,.name-row{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
-}
-/* tablets */
-@media(min-width:768px){
-  .wrap{max-width:900px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
-  .rp-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #review{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  #review .card{margin:0}
-  .modal{align-items:center;padding:24px}
-  .sheet{max-width:560px;border-radius:16px}
-  .trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-}
-/* laptops and large screens */
-@media(min-width:1100px){
-  .wrap{max-width:1040px}
-  .lead{font-size:19px}
-}
-@media(hover:hover){.btn:hover{filter:brightness(1.08)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script>
+// Opening the app with no page chosen goes straight to the dashboard (the public home page now lives on the website).
+if (!location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#dashboard"); } catch (e) { location.hash = "#dashboard"; } }
+</script>
 </head>
 <body>
+<header class="hdr"><div class="hdr-in">
+  <a class="brand" href="#dashboard" aria-label="Yanju dashboard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0YyQjMzRCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1Ni40IDI2MC4zKSBzY2FsZSgwLjMyKSByb3RhdGUoLTkwKSByb3RhdGUoMy4yNykgdHJhbnNsYXRlKC02OTUuNSAtNjc5LjUpIj48cGF0aCBkPSJNOTY3LjAgNjgwLjBMOTU4LjAgNzA0LjBMOTQ1LjAgNzI0LjBMOTIzLjAgNzUxLjBMODkwLjAgNzgzLjBMNjM5LjAgNzIxLjBMNjMyLjAgNjEyLjBMODcxLjAgNTQ2LjBMOTIyLjAgNTg2LjBMOTUyLjAgNjE5LjBMOTY3LjAgNjUxLjBaIiBmaWxsPSIjMEY0QzRBIi8+PGNpcmNsZSBjeD0iODcyIiBjeT0iNjY0IiByPSIzNSIgZmlsbD0iI0M4NDczRiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+CjxjaXJjbGUgY3g9IjY3NyIgY3k9IjM1NiIgcj0iMjMxLjAiIHN0cm9rZT0iI0YyQjMzRCIgc3Ryb2tlLXdpZHRoPSI1OCIvPjxjaXJjbGUgY3g9IjcxNCIgY3k9IjEwMDMiIHI9IjIzMS4wIiBzdHJva2U9IiNGMkIzM0QiIHN0cm9rZS13aWR0aD0iNTgiLz4KPGNpcmNsZSBjeD0iNjc3IiBjeT0iMzU2IiByPSIyMzEuMCIgc3Ryb2tlPSIjMEY0QzRBIiBzdHJva2Utd2lkdGg9IjMyIi8+PGNpcmNsZSBjeD0iNzE0IiBjeT0iMTAwMyIgcj0iMjMxLjAiIHN0cm9rZT0iIzBGNEM0QSIgc3Ryb2tlLXdpZHRoPSIzMiIvPjwvZz4KPHBhdGggZD0iTTU3NC4wIDI4NS4wTDU5MC4wIDI2My4wTDYwNS4wIDI0OS4wTDYxOS4wIDI0MC4wTDY0MC4wIDIzMS4wTDY3My4wIDIyNi4wTDY5Ny4wIDIyOS4wTDcyNi4wIDIzOS4wTDc0Ny4wIDI1Mi4wTDc3Ni4wIDI4Mi4wTDc3Ni4wIDI3OS4wTDc1OS4wIDI1NC4wTDczMi4wIDIzMi4wTDY5OS4wIDIxOC4wTDY4Mi4wIDIxNS4wTDY2NC4wIDIxNS4wTDYzNC4wIDIyMS4wTDYxOS4wIDIyOC4wTDYwMy4wIDIzOS4wTDU4NC4wIDI2MS4wTDU3Ny4wIDI3NC4wWiIgZmlsbD0iIzBGNEM0QSIvPjxwYXRoIGQ9Ik02MTguMCA4OTcuMEw2MTkuMCA4OTkuMEw2MjYuMCA4OTAuMEw2NDEuMCA4NzcuMEw2NjcuMCA4NjIuMEw2ODYuMCA4NTYuMEw3MTAuMCA4NTMuMEw3MzguMCA4NTYuMEw3NjAuMCA4NjMuMEw3ODguMCA4ODAuMEw4MTUuMCA5MDguMEw4MDQuMCA4ODkuMEw3ODAuMCA4NjUuMEw3NTQuMCA4NTEuMEw3MjQuMCA4NDQuMEw2OTIuMCA4NDUuMEw2NjUuMCA4NTQuMEw2NTMuMCA4NjEuMEw2MzYuMCA4NzUuMFoiIGZpbGw9IiMwRjRDNEEiLz48L2c+PC9zdmc+" width="32" height="32" alt=""><span data-app-name>Yanju</span></a>
+  <nav class="menu" aria-label="Main">
+    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+    <a href="#scan" data-nav="scan">Scan</a>
+    <a href="#insights" data-nav="insights">Insights</a>
+    <a href="#history" data-nav="history">History</a>
+    <a href="#settings" data-nav="settings">Reminders</a>
+    <a href="#invite" data-nav="invite">Invite</a>
+    <a href="#pricing" data-nav="pricing">Plans</a>
+  </nav>
+  <span class="nav-r"><a class="acct-chip" href="#account" id="acctbtn" aria-label="Sign in">Sign in</a><a class="acct-chip solid" href="#account/signup" id="signupbtn">Sign up</a><a href="#dashboard" id="navbtn" hidden>Home</a></span>
+</div></header>
+
 <div class="wrap">
-<nav><span class="brand" data-app-name></span><span class="nav-r"><a class="acct-chip" href="#account" id="acctbtn" aria-label="Sign in">Sign in</a><a class="acct-chip solid" href="#account/signup" id="signupbtn">Sign up</a><a class="btn ghost" href="#dashboard" id="navbtn">Open dashboard</a></span></nav>
 
-<!-- LANDING -->
+<!-- HOME (only a fallback: the app opens on the dashboard) -->
 <main id="home">
-  <h1>See every subscription before it charges you.</h1>
-  <p class="lead">Upload a screenshot. We read it, list what you pay for, and remind you before each renewal.</p>
-  <div class="hero-cta"><a class="btn" href="#dashboard">Try the dashboard</a></div>
-
-  <h2>Coming up this week</h2>
-  <div class="renewals" id="demo-list"></div>
-  <p class="note">Example data, not a real account.</p>
-
-  <h2>Your screenshots stay yours</h2>
-  <div class="trust">
-    <div><b>Read on your device.</b> Your screenshot is read by your own browser and never sent to a server. This app does not store it.</div>
-    <div><b>Nothing invented.</b> If a price or date can’t be read, we mark it missing and you fill it in.</div>
-    <div><b>No bank details, ever.</b> We never ask for passwords or card numbers.</div>
-  </div>
+  <h1>Welcome to Yanju</h1>
+  <p class="lead">Your heads up before every charge.</p>
+  <p><a class="btn" href="#dashboard">Open my dashboard</a></p>
+  <div class="renewals" id="demo-list" hidden></div>
 </main>
 
 <!-- DASHBOARD -->
 <main id="dashboard" class="hide">
   <p class="welcome hide" id="welcome" aria-live="polite"></p>
-  <h1 style="font-size:34px">Dashboard</h1>
-  <p><span class="badge" id="sample-badge">Sample data</span></p>
-  <label class="note" style="display:flex;gap:8px;align-items:center;margin:0 0 10px">Show totals in <select id="total-cur" aria-label="Currency for totals" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"></select></label>
+  <div class="pagehead"><h1>Dashboard</h1><span class="badge" id="sample-badge">Sample data</span></div>
+  <label class="cur-pick">Show totals in <select id="total-cur" aria-label="Currency for totals"></select></label>
   <div class="stats">
     <div class="stat"><b id="s-month">–</b><span>Per month</span></div>
     <div class="stat"><b id="s-year">–</b><span>Per year (estimate)</span></div>
   </div>
   <p class="note" id="fx-note"></p>
+  <div class="actions"><a class="btn" href="#scan">Scan a screenshot</a><a class="btn ghost" href="#insights">Insights</a><a class="btn ghost" href="#history">History</a><a class="btn ghost" href="#settings">Reminders</a><a class="btn ghost" href="#invite">Invite friends</a><a class="btn ghost" href="#pricing">Plans</a></div>
   <div id="due-box"></div>
   <div id="dup-box"></div>
   <div id="remind-box"></div>
   <h2>Upcoming renewals</h2>
   <div class="renewals" id="dash-list"></div>
   <p class="note" id="unpriced"></p>
-  <p class="note plan-note"><span id="plan-note"></span> <a href="#pricing">Plans and invites</a></p>
+  <p class="note plan-note"><span id="plan-note"></span> <a href="#pricing">Plans</a> · <a href="#invite">Invite friends</a></p>
   <div class="cal-tip" id="cal-tip" hidden>
     <b>Never miss a renewal</b>
     <p>Phone notifications are easy to miss. Adding your renewals to your calendar is the best way to be sure you see them. It works even when the app is closed.</p>
     <button class="btn" id="cal-tip-btn">Add all to my calendar</button>
     <p class="note" id="cal-tip-msg" style="margin:8px 0 0"></p>
   </div>
-  <div class="empty">
-    <a class="btn" href="#scan">Scan a screenshot</a> <a class="btn ghost" href="#insights">Insights</a> <a class="btn ghost" href="#history">History</a> <a class="btn ghost" href="#settings">Reminder settings</a> <a class="btn ghost" href="#pricing">Plans</a>
-  </div>
 </main>
 
 <!-- SCAN -->
 <main id="scan" class="hide">
-  <h1 style="font-size:34px">Scan a screenshot</h1>
-  <p class="lead" style="font-size:16px">Pick one or more screenshots of your subscriptions or billing pages. They are only used to find your subscriptions and are not saved by this app.</p>
-  <div class="filebtn" style="margin:18px 0"><span class="btn">Choose screenshots</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Choose screenshots"></div>
-  <p class="note plan-note"><span id="scan-plan"></span> <a href="#pricing">Plans and invites</a></p>
+  <h1>Scan a screenshot</h1>
+  <p class="lead">Pick one or more screenshots of your subscriptions or billing pages. They are read on your device and are not saved by this app.</p>
+  <div class="filebtn">
+    <div class="dropzone">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>Choose screenshots</b>
+      <span class="s">PNG, JPG or WebP. You can pick several at once.</span>
+      <span class="btn">Browse photos</span>
+    </div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Choose screenshots">
+  </div>
+  <p class="note plan-note"><span id="scan-plan"></span> <a href="#pricing">Plans</a> · <a href="#invite">Invite friends</a></p>
   <p class="note" id="scan-msg"></p>
   <div id="review-wrap" class="hide">
     <div id="review"></div>
@@ -245,38 +109,38 @@ details pre{overflow-x:auto}
 
 <!-- INSIGHTS -->
 <main id="insights" class="hide">
-  <h1 style="font-size:34px">Insights</h1>
-  <p class="lead" style="font-size:16px">See what your subscriptions cost, and what is business and what is personal.</p>
-  <label class="note" style="display:flex;gap:8px;align-items:center;margin:0 0 12px">Show amounts in <select id="ins-cur" aria-label="Currency for insights" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"></select></label>
+  <h1>Insights</h1>
+  <p class="lead">See what your subscriptions cost, and what is business and what is personal.</p>
+  <label class="cur-pick">Show amounts in <select id="ins-cur" aria-label="Currency for insights"></select></label>
   <div id="ins-body"></div>
-  <p style="margin-top:20px"><a class="btn ghost" href="#report">Business report</a> <a class="btn ghost" href="#history">History and export</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
+  <p class="navlinks"><a class="btn ghost" href="#report">Business report</a> <a class="btn ghost" href="#history">History and export</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
 </main>
 
 <!-- BUSINESS REPORT -->
 <main id="report" class="hide">
-  <h1 style="font-size:34px">Business report</h1>
-  <p class="lead no-print" style="font-size:16px">What your business subscriptions cost, in one place. Share it with your accountant or keep it for your records.</p>
-  <label class="note no-print" style="display:flex;gap:8px;align-items:center;margin:0 0 12px">Show amounts in <select id="rep-cur" aria-label="Currency for the report" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></select></label>
+  <h1>Business report</h1>
+  <p class="lead no-print">What your business subscriptions cost, in one place. Share it with your accountant or keep it for your records.</p>
+  <label class="cur-pick no-print">Show amounts in <select id="rep-cur" aria-label="Currency for the report"></select></label>
   <div id="rep-body"></div>
-  <p class="no-print" style="margin-top:20px"><a class="btn ghost" href="#insights">Back to insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
+  <p class="navlinks no-print"><a class="btn ghost" href="#insights">Back to insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
 </main>
 
 <!-- HISTORY -->
 <main id="history" class="hide">
-  <h1 style="font-size:34px">History</h1>
-  <p class="lead" style="font-size:16px">A record of what you confirmed as paid, cancelled or ended. Kept on this device.</p>
-  <h2 style="margin-top:8px">Export</h2>
+  <h1>History</h1>
+  <p class="lead">A record of what you confirmed as paid, cancelled or ended. Saved on this device, and to your account when you are signed in.</p>
+  <h2 style="margin-top:.5rem">Export</h2>
   <div class="exports"><button class="btn" id="exp-subs">Download subscriptions (CSV)</button><button class="btn" id="exp-hist">Download history (CSV)</button></div>
   <p class="note" id="hist-lock"></p>
   <p class="note" id="exp-msg">Spreadsheet files you can give to an accountant or use for your expense records.</p>
   <div id="hist-body"></div>
-  <p style="margin-top:20px"><button class="btn ghost" id="hist-clear">Clear history</button> <a class="btn ghost" href="#insights">Insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
+  <p class="navlinks"><button class="btn ghost" id="hist-clear">Clear history</button> <a class="btn ghost" href="#insights">Insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
 </main>
 
 <!-- SETTINGS -->
 <main id="settings" class="hide">
-  <h1 style="font-size:34px">Reminders</h1>
-  <p class="lead" style="font-size:16px">Choose when, and how, you want to be reminded.</p>
+  <h1>Reminders</h1>
+  <p class="lead">Choose when, and how, you want to be reminded.</p>
   <div class="card">
     <b>When</b>
     <label class="inc"><input type="checkbox" data-d="7"> 7 days before</label>
@@ -286,7 +150,7 @@ details pre{overflow-x:auto}
   </div>
   <h2>How</h2>
   <div class="card">
-    <div class="ch-head"><b>🔔 Push notifications</b><label class="inc"><input type="checkbox" id="push-on"> On</label></div>
+    <div class="ch-head"><b>Push notifications</b><label class="inc"><input type="checkbox" id="push-on"> On</label></div>
     <p class="note" id="notif-status" style="margin:0"></p>
     <div class="two2"><label>Morning<input type="time" id="t-am"></label><label>Evening<input type="time" id="t-pm"></label></div>
     <label class="inc"><input type="checkbox" id="pm-on"> Also remind me in the evening (twice a day)</label>
@@ -294,22 +158,36 @@ details pre{overflow-x:auto}
     <p class="note" id="push-note" style="margin:0"></p>
   </div>
   <div class="card">
-    <b>📅 Calendar</b>
-    <p class="note" style="margin:0"><b>Recommended.</b> Notifications are easy to miss, and a calendar alert is the most reliable reminder. Works even when the app is closed. Adds every active subscription to your phone’s calendar as a repeating event, with alerts for the days you chose above. Open the file and choose “Add to calendar”.</p>
+    <div class="ch-head"><b>Calendar</b><span class="badge">Recommended</span></div>
+    <p class="note" style="margin:0">Notifications are easy to miss, and a calendar alert is the most reliable reminder. Works even when the app is closed. Adds every active subscription to your phone’s calendar as a repeating event, with alerts for the days you chose above. Open the file and choose “Add to calendar”.</p>
     <label class="inc"><input type="checkbox" id="cal-ask"> After I tap “It renewed”, offer to update my calendar</label>
     <button class="btn" id="cal-btn">Download calendar file</button>
     <p class="note" id="cal-msg" style="margin:0"></p>
   </div>
   <div class="card">
-    <div class="ch-head"><b>✉️ Email</b><span class="badge">Not active yet</span></div>
+    <div class="ch-head"><b>Email</b><span class="badge">Not active yet</span></div>
     <label>Your email address<input type="email" id="email-addr" placeholder="you@example.com" autocomplete="email"></label>
     <p class="note" style="margin:0">Your address is saved on this device. Emails need a domain name for the sender address, so they start after one is bought.</p>
   </div>
   <div class="card off">
-    <div class="ch-head"><b>💬 WhatsApp</b><span class="badge">Coming soon</span></div>
+    <div class="ch-head"><b>WhatsApp</b><span class="badge">Coming soon</span></div>
     <p class="note" style="margin:0">Reminders on WhatsApp.</p>
   </div>
-  <p><a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
+  <p class="navlinks"><a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
+</main>
+
+<!-- INVITE FRIENDS -->
+<main id="invite" class="hide">
+  <div class="pagehead"><h1>Invite friends</h1></div>
+  <p class="lead">Share your link. When friends join and pay, you earn points to spend on a plan, a free slot or a report.</p>
+  <div id="ref-card"></div>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><div><b>Share your link</b><p>Copy it, or send it straight to WhatsApp.</p></div></li>
+    <li><div><b>Your friend joins and saves a subscription</b><p>You earn points, and they start with a longer free trial.</p></div></li>
+    <li><div><b>Your friend pays for a plan</b><p>You earn more points once the hold period ends.</p></div></li>
+  </ol>
+  <p class="navlinks"><a class="btn ghost" href="#pricing">See plans</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
 </main>
 
 <!-- PLANS -->
@@ -323,8 +201,16 @@ details pre{overflow-x:auto}
 
 <div id="editor" class="modal hide" role="dialog" aria-modal="true" aria-label="Edit subscription"><div class="card sheet" id="edit-form"></div></div>
 
-<footer><span data-app-name></span> · <span data-tagline></span><br>Logos belong to their respective owners. This app is not affiliated with them. Logos provided by <a href="https://logo.dev" rel="noopener">Logo.dev</a>. Exchange rates by <a href="https://www.exchangerate-api.com" rel="noopener">Exchange Rate API</a>.<br><a href="#pricing">Plans</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+<footer><span data-app-name></span> · <span data-tagline></span><br>Logos belong to their respective owners. This app is not affiliated with them. Logos provided by <a href="https://logo.dev" rel="noopener">Logo.dev</a>. Exchange rates by <a href="https://www.exchangerate-api.com" rel="noopener">Exchange Rate API</a>.<br><a href="#pricing">Plans</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></footer>
 </div>
+
+<nav class="tabbar" aria-label="App">
+  <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a href="#scan" data-nav="scan" class="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Scan</span></a>
+  <a href="#insights" data-nav="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Insights</span></a>
+  <a href="#invite" data-nav="invite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c2.5 0 4 2.5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-2.5 0-4 2.5-4 5z"/></svg><span>Invite</span></a>
+  <a href="#account" data-nav="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -341,5 +227,6 @@ details pre{overflow-x:auto}
 <script src="auth.js"></script>
 <script src="pricing.js"></script>
 <script src="referral.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>
