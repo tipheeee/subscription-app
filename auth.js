@@ -255,6 +255,7 @@
       if (window.Sync && window.Sync.session) window.Sync.session(session);
       if (event === "PASSWORD_RECOVERY") { recovery = true; if (location.hash !== "#account") location.hash = "#account"; }
       renderNav(); setTimeout(() => { place(); render(); }, 0);
+      try { window.dispatchEvent(new CustomEvent("yanju:authchange")); } catch (e) { /* ignore */ }
     });
     c.auth.getSession().then(r => { session = (r && r.data && r.data.session) || null; checkIdle(); if (window.Sync && window.Sync.session) window.Sync.session(session); renderNav(); place(); render(); }).catch(() => { render(); });
   }

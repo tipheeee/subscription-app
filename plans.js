@@ -17,7 +17,7 @@
   // What each locked feature is called, which plan unlocks it, and why someone would want it.
   const FEATURES = {
     alternatives: { title: "Alternatives", plan: "Premium", why: "Find cheaper or free options for what you already pay for. Switching to a cheaper option can save you money. You cancel with the provider yourself." },
-    report: { title: "Business report", plan: "Business", why: "A clear report of your business subscriptions, ready for your accountant." }
+    report: { title: "Business report", plan: "Business", why: "A clear report of your subscriptions that you can download." }
   };
 
   function tier() {

@@ -247,3 +247,23 @@ main>h1+.card,#account>h1+.card{margin-top:1rem}
 @media(max-width:600px){.actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.actions .btn{width:auto;flex:none;padding-left:.6rem;padding-right:.6rem}.actions .btn:first-child{grid-column:1/-1}}
 
 @media(min-width:980px){.menu{display:flex}.tabbar{display:none}.wrap{padding-bottom:3rem}}
+
+/* Blank dashboard for a new signed-in account */
+.empty-box{display:none;background:var(--card,#fff);border:1px solid var(--line,#dfe5e2);border-radius:20px;padding:1.4rem 1.2rem;margin:1rem 0}
+.empty-box h2{margin:0 0 .4rem}
+.empty-box p{margin:0 0 1rem;color:var(--muted)}
+#dashboard.is-empty .empty-box{display:block}
+#dashboard.is-empty .cur-pick,#dashboard.is-empty .stats,#dashboard.is-empty #fx-note,#dashboard.is-empty .actions,#dashboard.is-empty #up-h,#dashboard.is-empty #dash-list,#dashboard.is-empty #unpriced{display:none}
+
+/* Alternatives: grouped by cost, cleaner cards */
+.alt-group{margin:1.4rem 0 .4rem}
+.alt-group h2{font-size:1.25rem;margin:0 0 .7rem}.alt-group h2 small{display:block;margin-top:.15rem}
+.alt-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 .2rem}
+.alt-chip{display:inline-block;font-size:.78rem;padding:.25rem .65rem;border-radius:99px;background:var(--tint);color:var(--ink)}
+.alt-chip.c-free{background:var(--ok-bg);color:var(--ok);font-weight:500}.alt-chip.c-plan{background:var(--ok-bg);color:var(--ok)}
+.alt-chip.c-open{background:var(--tint);font-weight:500}
+.alt-ai{background:var(--tint);border-radius:14px;padding:.8rem .9rem;margin:.7rem 0}
+.alt-ai p{margin:.35rem 0 0;font-size:.9rem}.alt-ai small{display:block;margin-top:.5rem;color:var(--muted);font-size:.75rem}
+.alt-fit{display:inline-block;font-size:.8rem;font-weight:500;padding:.2rem .65rem;border-radius:99px}
+.alt-fit.fit-same{background:var(--ok-bg);color:var(--ok)}.alt-fit.fit-most{background:var(--card);color:var(--ink);border:1px solid var(--line)}.alt-fit.fit-part{background:var(--warn-bg);color:var(--warn)}
+.alt-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}

@@ -1,4 +1,4 @@
-// The "Alternatives" page: asks the alternatives server for options, then shows a short, simple list.
+// The "Alternatives" page: asks the alternatives server for options, then shows the options grouped by cost.
 // Only the service NAME and its category are sent (never your price, email or account).
 (function () {
   const SHORT = 5;
@@ -22,29 +22,43 @@
     return "Not listed";
   }
 
+  const FIT = { same: ["Does the same job", "fit-same"], mostly: ["Does most of the job", "fit-most"], partly: ["Does part of the job", "fit-part"] };
+  const groupOf = it => (it.cost === "free" || it.openSource) ? 0 : it.cost === "freemium" ? 1 : 2;
+  const GROUPS = [
+    { title: "Free", sub: "No payment needed" },
+    { title: "Free plan available", sub: "Free to start, paid for more" },
+    { title: "Paid", sub: "Costs money, may be cheaper or do more" }
+  ];
+
   function cardHtml(it) {
     const site = safeUrl(it.website);
-    // "available" is only shown when the server has real evidence. Until then every product is honestly "Unverified".
-    const state = it.availability === "available" ? "available" : "unverified";
-    const badge = state === "available" ? `<span class="alt-badge ok">Available</span>` : `<span class="alt-badge unv">Unverified</span>`;
     const sub = it.category || (it.platforms && it.platforms.length ? "Works on " + it.platforms.slice(0, 3).join(", ") : "");
     const priceLink = safeUrl(it.pricingUrl) || site;
-    const pricing = priceLink ? `<a href="${H.esc(priceLink)}" target="_blank" rel="noopener noreferrer">Check current pricing</a>` : `<b>Check current pricing</b>`;
+    const cost = it.cost === "free" ? "Free" : it.cost === "freemium" ? "Free plan available" : "Paid";
+    const chips = [`<span class="alt-chip ${it.cost === "free" ? "c-free" : it.cost === "freemium" ? "c-plan" : "c-paid"}">${cost}</span>`]
+      .concat(it.openSource ? [`<span class="alt-chip c-open">Open source</span>`] : [])
+      .concat((it.highlights || []).filter(h => !/^(open source|free|paid|freemium)$/i.test(String(h).trim())).slice(0, 2).map(h => `<span class="alt-chip">${H.esc(h)}</span>`)).join("");
+    const ai = it.ai && FIT[it.ai.fit] ? `<div class="alt-ai">
+        <span class="alt-fit ${FIT[it.ai.fit][1]}">${FIT[it.ai.fit][0]}</span>
+        ${it.ai.worth ? `<p><b>Why switch:</b> ${H.esc(it.ai.worth)}</p>` : ""}
+        ${it.ai.tradeoff ? `<p><b>What you give up:</b> ${H.esc(it.ai.tradeoff)}</p>` : ""}
+        <small>AI-generated. Check the company’s site for current prices.</small>
+      </div>` : "";
     return `<article class="alt-card">
-      <div class="alt-top">${logoFor(it)}<div class="n"><b>${H.esc(it.name)}</b>${sub ? `<div class="alt-sub">${H.esc(sub)}</div>` : ""}</div>${badge}</div>
-      <div class="alt-rows">
-        <div class="alt-row"><span>Pricing</span>${pricing}</div>
-        <div class="alt-row"><span>Free plan</span><b>${H.esc(freePlanText(it))}</b></div>
-      </div>
+      <div class="alt-top">${logoFor(it)}<div class="n"><b>${H.esc(it.name)}</b>${sub ? `<div class="alt-sub">${H.esc(sub)}</div>` : ""}</div>${it.availability === "available" ? `<span class="alt-badge ok">Available</span>` : ""}</div>
+      <div class="alt-chips">${chips}</div>
       ${it.blurb ? `<p class="alt-blurb">${H.esc(it.blurb)}</p>` : ""}
-      ${isFreeish(it) ? `<p class="alt-good">Potential free alternative</p>` : ""}
+      ${ai}
       ${it.needsSetup ? `<p class="alt-warn">Needs technical setup. You run it yourself, so you may need to pay for hosting.</p>` : ""}
-      ${site ? `<a class="btn ghost alt-go" href="${H.esc(site)}" target="_blank" rel="noopener noreferrer">Explore alternative <span aria-hidden="true">↗</span></a>` : ""}
+      <div class="alt-actions">
+        ${site ? `<a class="btn ghost alt-go" href="${H.esc(site)}" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>` : ""}
+        ${priceLink && priceLink !== site ? `<a class="btn ghost alt-go" href="${H.esc(priceLink)}" target="_blank" rel="noopener noreferrer">See pricing <span aria-hidden="true">↗</span></a>` : ""}
+      </div>
     </article>`;
   }
 
   // Free and open-source options first, keeping the server's order inside each part.
-  const ordered = items => items.filter(isFreeish).concat(items.filter(i => !isFreeish(i)));
+  const ordered = items => [0, 1, 2].flatMap(g => items.filter(i => groupOf(i) === g));
 
   function render() {
     const box = H.el; if (!S) return;
@@ -61,15 +75,18 @@
     }
     const n = S.expanded ? list.length : Math.min(list.length, SHORT);
     const more = list.length > n || S.hasMore;
-    const where = name ? "in " + name : "in your country";
+    const shown = list.slice(0, n);
+    const grouped = GROUPS.map((g, i) => {
+      const part = shown.filter(x => groupOf(x) === i);
+      return part.length ? `<section class="alt-group"><h2>${g.title} <small>${g.sub}</small></h2>${part.map(cardHtml).join("")}</section>` : "";
+    }).join("");
     box.innerHTML = title +
-      `<p class="lead" style="font-size:16px">Looking for alternatives to ${H.esc(S.sub.name)}? Here are some options worth exploring.</p>` +
-      (list.slice(0, n).some(i => i.availability !== "available") ? `<p class="alt-cnote">Please check that these are available ${H.esc(where)}, and that you can pay for them, before you sign up.</p>` : "") +
+      `<p class="lead" style="font-size:16px">Looking for alternatives to ${H.esc(S.sub.name)}? Here are options that do a similar job, grouped by cost.</p>` +
       (S.fallback ? `<p class="note">We couldn’t find an exact match for ${H.esc(S.sub.name)}, so these are popular tools that do a similar job.</p>` : "") +
-      list.slice(0, n).map(cardHtml).join("") +
+      grouped +
       (more ? `<p><button class="btn" id="alt-more"${S.loadingMore ? " disabled" : ""}>${S.loadingMore ? "Loading…" : "See more alternatives"}</button></p>` : "") +
       (S.stale ? `<p class="note">Showing saved results. We couldn’t refresh them just now.</p>` : "") +
-      `<p class="note">Availability is checked automatically from each product’s own website and may not be exact. Plans and prices differ by country, so check the website before you sign up. Suggestions use public data from AlternativeTo.</p>` +
+      `<p class="note">Plans and prices differ by country, so check the company’s website before you sign up. Suggestions use public data from AlternativeTo.${shown.some(x => x.ai) ? " Comparisons marked AI-generated are written by an AI model from public information and can be wrong. It only receives app names, never your details." : ""}</p>` +
       `<p><a class="btn ghost" href="#dashboard">Back to dashboard</a></p>`;
   }
 

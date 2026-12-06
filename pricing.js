@@ -52,7 +52,7 @@
         <div class="card plan">
           <div class="ch-head"><b>Business</b>${here("business")}</div>
           <div class="price">${N(prices.business[1])}<small> a month</small></div>
-          <p class="note" style="margin:0">For freelancers and small businesses.</p>
+          <p class="note" style="margin:0">Everything in Premium, plus downloadable reports.</p>
           <ul>${li(["Everything in Premium", "Business and personal split, with client or project costs", "Unlimited business reports (PDF and spreadsheet)", `WhatsApp reminders (up to ${p.whatsappCap.business} a month, coming soon)`])}</ul>
           ${periodSelect("business")}<button class="btn ghost" data-pay="business">Pay with Paystack</button>
           <p class="amsg" data-msg="business" role="status"></p>

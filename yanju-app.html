@@ -55,6 +55,11 @@ if (!location.hash) { try { history.replaceState(null, "", location.pathname + l
 <main id="dashboard" class="hide">
   <p class="welcome hide" id="welcome" aria-live="polite"></p>
   <div class="pagehead"><h1>Dashboard</h1><span class="badge" id="sample-badge">Sample data</span></div>
+  <div class="empty-box" id="empty-box">
+    <h2>Welcome to Yanju</h2>
+    <p>You have no subscriptions yet. Scan a screenshot of a payment alert or billing page, and Yanju will list it and remind you before it renews.</p>
+    <a class="btn" href="#scan">Scan your first subscription</a>
+  </div>
   <label class="cur-pick">Show totals in <select id="total-cur" aria-label="Currency for totals"></select></label>
   <div class="stats">
     <div class="stat"><b id="s-month">–</b><span>Per month</span></div>
@@ -65,7 +70,7 @@ if (!location.hash) { try { history.replaceState(null, "", location.pathname + l
   <div id="due-box"></div>
   <div id="dup-box"></div>
   <div id="remind-box"></div>
-  <h2>Upcoming renewals</h2>
+  <h2 id="up-h">Upcoming renewals</h2>
   <div class="renewals" id="dash-list"></div>
   <p class="note" id="unpriced"></p>
   <p class="note plan-note"><span id="plan-note"></span> <a href="#pricing">Plans</a> · <a href="#invite">Invite friends</a></p>
@@ -111,7 +116,7 @@ if (!location.hash) { try { history.replaceState(null, "", location.pathname + l
 <!-- BUSINESS REPORT -->
 <main id="report" class="hide">
   <h1>Business report</h1>
-  <p class="lead no-print">What your business subscriptions cost, in one place. Share it with your accountant or keep it for your records.</p>
+  <p class="lead no-print">What your subscriptions cost, in one place. Download it to keep for your records or to share.</p>
   <label class="cur-pick no-print">Show amounts in <select id="rep-cur" aria-label="Currency for the report"></select></label>
   <div id="rep-body"></div>
   <p class="navlinks no-print"><a class="btn ghost" href="#insights">Back to insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
@@ -124,7 +129,7 @@ if (!location.hash) { try { history.replaceState(null, "", location.pathname + l
   <h2 style="margin-top:.5rem">Export</h2>
   <div class="exports"><button class="btn" id="exp-subs">Download subscriptions (CSV)</button><button class="btn" id="exp-hist">Download history (CSV)</button></div>
   <p class="note" id="hist-lock"></p>
-  <p class="note" id="exp-msg">Spreadsheet files you can give to an accountant or use for your expense records.</p>
+  <p class="note" id="exp-msg">Spreadsheet files you can download and use for your own records.</p>
   <div id="hist-body"></div>
   <p class="navlinks"><button class="btn ghost" id="hist-clear">Clear history</button> <a class="btn ghost" href="#insights">Insights</a> <a class="btn ghost" href="#dashboard">Back to dashboard</a></p>
 </main>

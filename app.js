@@ -432,7 +432,8 @@
   });
 
   function renderAll() {
-    const real = Store.load(), usingSample = !real.length, list = usingSample ? sample() : real;
+    const real = Store.load(), signedIn = !!(window.Plans && Plans.signedIn && Plans.signedIn()), isEmpty = !real.length && signedIn, usingSample = !real.length && !signedIn, list = usingSample ? sample() : real;
+    $("dashboard").classList.toggle("is-empty", isEmpty);
     $("sample-badge").classList.toggle("hide", !usingSample);
     if ($("demo-list")) $("demo-list").innerHTML = rowsHtml(sample(), false);
     $("dash-list").innerHTML = rowsHtml(list, !usingSample);
@@ -947,6 +948,7 @@
   }
   let selfTries = 0; const selfPoll = setInterval(() => { syncSelf(); if (++selfTries > 25) clearInterval(selfPoll); }, 1500);
   addEventListener("yanju:synced", syncSelf);
-  addEventListener("yanju:synced", () => { renderAll(); });   // subscriptions arrived from, or were cleared for, the account
+  addEventListener("yanju:synced", () => { renderAll(); });
+  addEventListener("yanju:authchange", () => { renderAll(); });   // signed in or out: a new account starts with a blank dashboard   // subscriptions arrived from, or were cleared for, the account
   setInterval(() => checkReminders(), 30 * 60 * 1000);
 })();
